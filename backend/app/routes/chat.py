@@ -6,11 +6,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from backend.app.agent.graph import RepoLensAgent
+from backend.app.agent.service import persist_agent_run
+from backend.app.agent.tools import AgentToolRunner
 from backend.app.code_intelligence.service import CodeIntelligenceService
 from backend.app.database import get_db, get_session_factory
-from backend.app.dependencies import get_code_intelligence_service, get_rag_pipeline
+from backend.app.dependencies import get_code_intelligence_service, get_rag_pipeline, get_settings
 from backend.app.models import ChatMessage, Repository
 from backend.app.schemas import (
+    AgentMetadataResponse,
+    AgentStepResponse,
     ChatHistoryItem,
     ChatHistoryResponse,
     ChatRequest,
@@ -19,7 +24,7 @@ from backend.app.schemas import (
     RetrievalMetadataResponse,
 )
 from backend.app.services import get_or_create_chat_session, persist_chat_exchange
-from rag_engine.generation import GroqServiceError, RAGPipeline
+from rag_engine.generation import GroqServiceError, RAGPipeline, RAGResponse
 from rag_engine.retrieval import VectorStoreError
 
 router = APIRouter(prefix="/chat", tags=["chat"])
@@ -59,41 +64,121 @@ def ask_repository_question(
             detail=str(exc),
         ) from exc
 
-    graph_expander = (
-        (
-            lambda rid, files, syms: ci_service.expand_for_rag(
-                get_session_factory(), rid, files, syms
+    agent_meta: AgentMetadataResponse | None = None
+    if payload.retrieval_mode == "agentic":
+        recent_rows = (
+            db.execute(
+                select(ChatMessage)
+                .where(
+                    ChatMessage.session_id == session.id,
+                    ChatMessage.repository_id == repo.id,
+                )
+                .order_by(ChatMessage.created_at.desc(), ChatMessage.id.desc())
+                .limit(3)
             )
+            .scalars()
+            .all()
         )
-        if payload.use_graph_expansion
-        else None
-    )
+        conv_lines = [
+            f"Q: {m.question[:300]}\nA: {m.answer[:300]}" for m in reversed(recent_rows)
+        ]
+        settings = get_settings()
+        tool_runner = AgentToolRunner(
+            repository_id=repo.id,
+            pipeline=pipeline,
+            ci_service=ci_service,
+            session_factory=get_session_factory(),
+            snapshots_dir=settings.snapshots_dir,
+            file_path_filter=payload.file_path,
+            language_filter=payload.language,
+        )
+        agent = RepoLensAgent(
+            tool_runner=tool_runner,
+            llm_client=getattr(pipeline, "llm_client", None),
+        )
+        try:
+            agent_result = agent.run(
+                question=payload.question,
+                session_id=session.id,
+                conversation_context="\n---\n".join(conv_lines),
+                file_path_filter=payload.file_path,
+                language_filter=payload.language,
+            )
+        except (GroqServiceError, VectorStoreError) as exc:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail=str(exc),
+            ) from exc
 
-    try:
-        ask_kwargs = {
-            "repository_id": repo.id,
-            "question": payload.question,
-            "top_k": payload.top_k,
-            "similarity_threshold": payload.similarity_threshold,
-            "language": payload.language,
-            "file_path": payload.file_path,
-            "retrieval_mode": payload.retrieval_mode,  # type: ignore[arg-type]
-        }
-        if graph_expander is not None:
-            ask_kwargs["graph_expander"] = graph_expander
-        rag_response = pipeline.ask(**ask_kwargs)
-    except (GroqServiceError, VectorStoreError) as exc:
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=str(exc),
-        ) from exc
-    except ValueError as exc:
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        ) from exc
+        persist_agent_run(db, agent_result)
+        rag_response = RAGResponse(
+            repository_id=repo.id,
+            question=payload.question,
+            answer=agent_result.answer,
+            citations=agent_result.citations,
+            invalid_citation_ids=agent_result.invalid_citation_ids,
+            retrieved_count=agent_result.retrieved_count,
+            insufficient_context=agent_result.insufficient_context,
+            model_name=agent_result.model_name,
+            response_time_seconds=agent_result.response_time_seconds,
+            retrieval=agent_result.retrieval_metadata,
+        )
+        agent_meta = AgentMetadataResponse(
+            run_id=agent_result.run_id,
+            task_type=agent_result.task_type,
+            termination_reason=agent_result.termination_reason,
+            iteration_count=agent_result.iteration_count,
+            tool_call_count=agent_result.tool_call_count,
+            steps=[
+                AgentStepResponse(
+                    step_index=s.step_index,
+                    tool_name=s.tool_name,
+                    status=s.status,
+                    duration_ms=s.duration_ms,
+                    evidence_count=s.evidence_count,
+                    summary=s.summary,
+                    error_message=s.error_message,
+                )
+                for s in agent_result.tool_steps
+            ],
+        )
+    else:
+        graph_expander = (
+            (
+                lambda rid, files, syms: ci_service.expand_for_rag(
+                    get_session_factory(), rid, files, syms
+                )
+            )
+            if payload.use_graph_expansion
+            else None
+        )
+
+        try:
+            ask_kwargs = {
+                "repository_id": repo.id,
+                "question": payload.question,
+                "top_k": payload.top_k,
+                "similarity_threshold": payload.similarity_threshold,
+                "language": payload.language,
+                "file_path": payload.file_path,
+                "retrieval_mode": payload.retrieval_mode,  # type: ignore[arg-type]
+            }
+            if graph_expander is not None:
+                ask_kwargs["graph_expander"] = graph_expander
+            rag_response = pipeline.ask(**ask_kwargs)
+        except (GroqServiceError, VectorStoreError) as exc:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail=str(exc),
+            ) from exc
+        except ValueError as exc:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
 
     saved = persist_chat_exchange(
         db,
@@ -158,6 +243,7 @@ def ask_repository_question(
         response_time_seconds=saved.response_time_seconds,
         created_at=saved.created_at,
         retrieval=retrieval_meta,
+        agent=agent_meta,
     )
 
 

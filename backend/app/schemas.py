@@ -158,9 +158,28 @@ class ChatRequest(BaseModel):
     file_path: str | None = Field(default=None, max_length=1024)
     retrieval_mode: str | None = Field(
         default=None,
-        description="One of: semantic, hybrid, advanced.",
+        description="One of: semantic, hybrid, advanced, agentic.",
     )
     use_graph_expansion: bool = Field(default=False)
+
+
+class AgentStepResponse(BaseModel):
+    step_index: int
+    tool_name: str
+    status: str
+    duration_ms: float
+    evidence_count: int
+    summary: str = ""
+    error_message: str | None = None
+
+
+class AgentMetadataResponse(BaseModel):
+    run_id: str
+    task_type: str
+    termination_reason: str
+    iteration_count: int
+    tool_call_count: int
+    steps: list[AgentStepResponse] = Field(default_factory=list)
 
 
 class ChatResponse(BaseModel):
@@ -177,6 +196,7 @@ class ChatResponse(BaseModel):
     response_time_seconds: float
     created_at: datetime
     retrieval: RetrievalMetadataResponse | None = None
+    agent: AgentMetadataResponse | None = None
 
 
 class ChatHistoryItem(BaseModel):
