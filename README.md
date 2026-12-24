@@ -276,6 +276,29 @@ RepoLens AI statically analyzes repository snapshots (**never executing imported
 
 *Stored in `rag_engine/evaluation/results_phase10.json`. `graph_enhanced` matched `advanced` with no latency regression; boosting graph-neighbor candidates inside the CrossEncoder pool is noted as a future tuning opportunity.*
 
+### 11. Agentic RAG & Bounded LangGraph Workflow (Phase 11)
+
+RepoLens AI adds a **bounded, read-only Agentic RAG mode** (`retrieval_mode: "agentic"` in `POST /chat` or **Agentic** in the Assistant panel) orchestrated with **LangGraph** (`StateGraph`):
+
+- **How It Works (vs. Basic RAG):** Instead of a single retrieve-then-generate pass, the agent classifies the question deterministically (`exact_symbol`, `conceptual`, `architecture`, `dependency_investigation`, `call_analysis`, `impact_analysis`), builds a concise bounded tool plan, runs approved read-only tools, checks evidence sufficiency, deduplicates chunks within the token budget, generates a grounded answer, and validates every citation tag (`[C1]` / `【C1】`).
+- **9 Allowlisted Read-Only Tools (`backend/app/agent/tools.py`):** `search_code`, `find_symbol`, `read_source`, `get_dependencies`, `get_callers`, `get_references`, `analyze_impact`, `get_architecture`, and `verify_evidence`. All arguments are strictly validated with Pydantic, and `repository_id` is bound from trusted application context (never overridable by the model).
+- **Hard Execution Limits (`AgentLimits`):** max 5 iterations, max 8 tool calls, max 60 s execution time, max 10 results per tool, max graph depth 2, loop detection via SHA-256 call fingerprinting, and graceful fallback on tool or LLM errors.
+- **Security Boundaries:** Never executes imported code, never runs shell commands, never modifies repository files, blocks path traversal and sensitive files in `read_source`, and treats all repository content as untrusted data.
+- **Persistence & Inspection APIs (Alembic `0003_agent_runs`):** Operational metadata (never secrets or private reasoning) is stored in `agent_runs` and `agent_tool_executions`, exposed via `GET /agent/runs/{run_id}`, `GET /agent/runs/{run_id}/steps`, and `GET /repositories/{repository_id}/agent/runs`.
+- **Frontend:** Select **Agentic** in the Workspace assistant or Settings page to inspect the collapsible **Agent activity** panel (task type, termination reason, tool names, status, duration, and evidence counts).
+
+#### 5-Mode Benchmark Results (42 verified questions across `itsdangerous` & `click`, `k=5`, CPU)
+
+| Mode | Recall@5 | Precision@5 | MRR | Hit Rate@5 | Insuff. Acc | Avg Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `semantic` | `0.7130` | **`0.4611`** | `0.6593` | `0.8056` | `0.3333` | `148.2 ms` |
+| `hybrid` | `0.7269` | `0.4333` | `0.6676` | `0.8333` | `0.3333` | **`78.3 ms`** |
+| `advanced` | **`0.7361`** | `0.4389` | **`0.7648`** | **`0.8611`** | `0.3333` | `3689.4 ms` |
+| `graph_enhanced` | **`0.7361`** | `0.4389` | **`0.7648`** | **`0.8611`** | `0.3333` | `6686.7 ms` |
+| `agentic` (tool-plan retrieval only) | `0.6250` | `0.3111` | `0.5287` | `0.7500` | `0.3333` | `15777.8 ms` |
+
+*Honest findings (`rag_engine/evaluation/results_phase11.json`):* Cold-start model loading was `183.7 s` (active `.env` used `BAAI/bge-reranker-base` on CPU; switching back to `cross-encoder/ms-marco-MiniLM-L-6-v2` cuts warm CPU rerank latency by ~10x). On the 42-question set, **`advanced`** achieved the best **MRR (`0.7648`, +10.6 pts vs. semantic)** and **Hit@5 (`0.8611`)**. Unreranked `agentic` tool-plan retrieval regressed on top-5 file metrics because `find_symbol` signature entries preceded `search_code` chunks in the truncated `[:5]` slice; reranking the merged evidence pool (already done in `RepoLensAgent._node_generate` via `optimize_context`) and excluding ungrounded graph latency remain key tuning opportunities. LLM generation was excluded from the 42-question batch run to avoid Groq rate limits.
+
 ---
 
 ## Roadmap
@@ -290,6 +313,7 @@ RepoLens AI statically analyzes repository snapshots (**never executing imported
 - [x] **Phase 8:** Professional React + TypeScript Frontend (`frontend/`)
 - [x] **Phase 9:** Advanced RAG (BM25, Hybrid RRF, CrossEncoder Reranking, Query Rewriting, Overview & Evaluation)
 - [x] **Phase 10:** Code Intelligence & Graph-Enhanced RAG (`backend/app/code_intelligence/`, `@xyflow/react`)
+- [x] **Phase 11:** Agentic RAG & Comprehensive Evaluation (`backend/app/agent/`, LangGraph, 42-question benchmark)
 
 ---
 

@@ -1,0 +1,5387 @@
+{
+  "dataset_count": 42,
+  "cold_start_ms": 183690.37,
+  "notes": "Retrieval-only benchmark across 42 verified questions (itsdangerous + click). Agentic mode measures deterministic LangGraph tool-plan execution (LLM generation excluded to avoid Groq rate limits).",
+  "modes": {
+    "semantic": {
+      "mode": "semantic",
+      "k": 5,
+      "total_questions": 42,
+      "answerable_questions": 36,
+      "insufficient_questions": 6,
+      "recall_at_k": 0.713,
+      "precision_at_k": 0.4611,
+      "mrr": 0.6593,
+      "hit_rate_at_k": 0.8056,
+      "insufficient_accuracy": 0.3333,
+      "avg_latency_ms": 148.23,
+      "p95_latency_ms": 269.14,
+      "details": [
+        {
+          "id": "its-01",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 222.29,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "retrieved_symbols": [
+            "base64_encode",
+            "base64_decode",
+            "test_base64",
+            "test_base64_bad",
+            "URLSafeSerializerMixin.dump_payload"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-02",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 0.5,
+          "latency_ms": 146.85,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "_ReverseAlgorithm",
+            "Signer.unsign",
+            "Signer.sign",
+            "NoneAlgorithm.get_signature",
+            "NoneAlgorithm"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-03",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 425.67,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.validate",
+            null,
+            "TimestampSigner.unsign",
+            "TimedSerializer.loads",
+            "TimestampSigner.unsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-04",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 66.88,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "URLSafeSerializer",
+            "TestURLSafeSerializer",
+            "TestURLSafeTimedSerializer",
+            "URLSafeSerializerMixin.dump_payload"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-05",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "similar_symbols",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 83.38,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads_unsafe",
+            "Serializer._loads_unsafe_impl",
+            "Serializer",
+            "Serializer.load_unsafe",
+            "TestTimedSerializer.serializer_factory"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-06",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 51.9,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py"
+          ],
+          "retrieved_symbols": [
+            "SignatureExpired",
+            "BadTimeSignature",
+            "BadSignature",
+            "BadPayload",
+            "BadHeader"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-07",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 66.09,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.secret_key",
+            "_make_keys_list",
+            "Serializer.secret_key",
+            "Signer.__init__",
+            "Signer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-08",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 65.51,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-09",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.8,
+          "mrr": 0.5,
+          "latency_ms": 57.9,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "BadData",
+            "_PDataSerializer.dumps",
+            "Serializer.__init__",
+            "Serializer.__init__",
+            "_PDataSerializer.loads"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-10",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 67.59,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-11",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 54.94,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-12",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 61.57,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "retrieved_symbols": [
+            "base64_decode",
+            "base64_encode",
+            "test_base64",
+            "test_base64_bad",
+            "URLSafeSerializerMixin.dump_payload"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-13",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 61.24,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "SigningAlgorithm.verify_signature",
+            "SigningAlgorithm",
+            "NoneAlgorithm",
+            "NoneAlgorithm.get_signature",
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-14",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 100.39,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.derive_key",
+            "TestSigner.test_invalid_key_derivation",
+            "TestSigner.test_key_derivation",
+            "Signer",
+            "NoneAlgorithm.get_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-15",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 76.88,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.get_timestamp",
+            "TimestampSigner.timestamp_to_datetime",
+            "TimestampSigner",
+            "TimestampSigner.sign",
+            "TimestampSigner.unsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-16",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 87.91,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "bytes_to_int",
+            "int_to_bytes",
+            "test_int_bytes",
+            "want_bytes",
+            "base64_encode"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-17",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 435.98,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/timed.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeTimedSerializer",
+            "TestURLSafeTimedSerializer",
+            "TestTimedSerializer.serializer_factory",
+            "URLSafeSerializerMixin",
+            "TimedSerializer.loads_unsafe"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-18",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "dependency",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 238.12,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "Serializer.make_signer",
+            "TestSerializer.test_signer_cls",
+            "TestSerializer.test_signer_kwargs",
+            "TestSerializer.test_iter_unsigners.Signer256",
+            "TestSerializer.test_fallback_signers"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-19",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 133.71,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/exc.py"
+          ],
+          "retrieved_symbols": [
+            "BadPayload.__init__",
+            "BadData",
+            "BadData.__init__",
+            "Serializer",
+            "BadPayload"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-20",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 154.76,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "_PDataSerializer.loads",
+            "FreezeMixin.freeze"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-01",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 215.32,
+          "retrieved_files": [
+            "docs/why.md",
+            "tests/test_commands.py",
+            "docs/why.md",
+            "tests/test_testing.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "test_other_command_invoke.other_cmd",
+            null,
+            "test_file_stdin_attrs.cli",
+            "Group.get_command"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-02",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 170.07,
+          "retrieved_files": [
+            "src/click/testing.py",
+            "tests/test_commands.py",
+            "tests/test_commands.py",
+            "src/click/core.py",
+            "tests/test_commands.py"
+          ],
+          "retrieved_symbols": [
+            "CliRunner.invoke",
+            "test_other_command_invoke.cli",
+            "test_other_command_invoke_with_defaults.cli",
+            "Context.invoke",
+            "test_other_command_invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-03",
+          "repository_id": "click-demo-17579c85",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 98.84,
+          "retrieved_files": [
+            "tests/test_commands.py",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "docs/why.md",
+            "tests/test_options.py"
+          ],
+          "retrieved_symbols": [
+            "test_unprocessed_options.cli",
+            "test_nargs_envvar.cmd",
+            "test_envvar_container_type.cmd",
+            null,
+            "test_legacy_options.cmd"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-04",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 171.09,
+          "retrieved_files": [
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "docs/commands-and-groups.md",
+            "tests/test_context.py"
+          ],
+          "retrieved_symbols": [
+            "get_current_context",
+            "get_current_context",
+            "get_current_context",
+            null,
+            "test_global_context_object.cli"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-05",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5,
+          "latency_ms": 151.47,
+          "retrieved_files": [
+            "tests/test_testing.py",
+            "src/click/testing.py",
+            "tests/test_testing.py",
+            "docs/testing.md",
+            "docs/testing.md"
+          ],
+          "retrieved_symbols": [
+            "test_with_echo_via_pager",
+            "CliRunner",
+            "test_stderr.cli_stderr",
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-06",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 48.4,
+          "retrieved_files": [
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py"
+          ],
+          "retrieved_symbols": [
+            "get_completion_class",
+            "add_completion_class",
+            "get_completion_class",
+            "get_completion_class",
+            "get_completion_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-07",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 166.5,
+          "retrieved_files": [
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py"
+          ],
+          "retrieved_symbols": [
+            "HelpFormatter.section",
+            "HelpFormatter",
+            "HelpFormatter.indent",
+            "HelpFormatter.write_usage",
+            "HelpFormatter.dedent"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-08",
+          "repository_id": "click-demo-17579c85",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 140.84,
+          "retrieved_files": [
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "tests/test_context.py",
+            "tests/test_command_decorators.py",
+            "tests/test_command_decorators.py"
+          ],
+          "retrieved_symbols": [
+            "argument",
+            "command",
+            "test_make_pass_decorator_args",
+            "test_params_argument.cli",
+            "test_params_argument"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-09",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 51.72,
+          "retrieved_files": [
+            "examples/repo/README",
+            "examples/repo/repo.py",
+            "examples/complex/complex/commands/cmd_init.py",
+            "examples/repo/repo.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "cli",
+            "cli",
+            "delete"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-10",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 150.9,
+          "retrieved_files": [
+            "docs/contrib.md"
+          ],
+          "retrieved_symbols": [
+            null
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-11",
+          "repository_id": "click-demo-17579c85",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 143.54,
+          "retrieved_files": [
+            "src/click/types.py",
+            "src/click/types.py",
+            "tests/test_basic.py",
+            "src/click/types.py",
+            "examples/validation/validation.py"
+          ],
+          "retrieved_symbols": [
+            "DateTime._try_to_convert_date",
+            "DateTime.__init__",
+            "test_datetime_argument_optional_metavar.cli",
+            "DateTime.__repr__",
+            "validate_count"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-12",
+          "repository_id": "click-demo-17579c85",
+          "category": "impact",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 146.11,
+          "retrieved_files": [
+            "docs/advanced.md",
+            "docs/commands-and-groups.md",
+            "docs/commands-and-groups.md",
+            "src/click/testing.py",
+            "CHANGES.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            "CliRunner.invoke",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-13",
+          "repository_id": "click-demo-17579c85",
+          "category": "call_analysis",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.3333,
+          "latency_ms": 44.96,
+          "retrieved_files": [
+            "tests/test_utils/test_prompt.py",
+            "docs/utils.md",
+            "src/click/termui.py",
+            "tests/test_testing.py",
+            "tests/test_utils/test_echo.py"
+          ],
+          "retrieved_symbols": [
+            "test_prompts_eof.echo",
+            null,
+            "secho",
+            "test_file_stdin_attrs.cli",
+            "test_echo.cli"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-14",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 228.02,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "docs/extending-click.md",
+            "tests/test_basic.py",
+            "tests/test_basic.py",
+            "docs/commands-and-groups.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_group_from_list",
+            "test_group_commands_dict",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-15",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 77.01,
+          "retrieved_files": [
+            "src/click/core.py",
+            "tests/test_context.py",
+            "src/click/decorators.py",
+            "tests/test_context.py",
+            "tests/test_context.py"
+          ],
+          "retrieved_symbols": [
+            "Context.scope",
+            "test_hiding_of_unset_sentinel_in_callbacks.change_other_params",
+            "pass_context",
+            "test_hiding_of_unset_sentinel_in_callbacks.inspect_other_params",
+            "test_hiding_of_unset_sentinel_in_callbacks"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-16",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 195.43,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/click-concepts.md",
+            "src/click/core.py",
+            "src/click/_base_utils.py",
+            "CHANGES.md"
+          ],
+          "retrieved_symbols": [
+            "_OptTables",
+            null,
+            "Command",
+            "_split_opt",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-17",
+          "repository_id": "click-demo-17579c85",
+          "category": "multi_step",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 98.3,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "docs/advanced.md",
+            "src/click/testing.py",
+            "src/click/shell_completion.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "CliRunner.invoke",
+            "_resolve_context",
+            "Group.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-18",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 184.8,
+          "retrieved_files": [
+            "src/click/types.py",
+            "tests/test_defaults.py",
+            "tests/test_defaults.py",
+            "src/click/types.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "ParamType.convert",
+            "test_parameter_source_during_paramtype_convert",
+            "test_parameter_source_during_paramtype_convert.Source.convert",
+            "UnprocessedParamType.convert",
+            "Parameter"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-19",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 325.26,
+          "retrieved_files": [
+            "src/click/utils.py",
+            "docs/utils.md",
+            "tests/test_testing.py",
+            "src/click/utils.py",
+            "examples/inout/README"
+          ],
+          "retrieved_symbols": [
+            "open_file",
+            null,
+            "test_capture_fd_logging_handler",
+            "_get_binary_stream",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-20",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 244.57,
+          "retrieved_files": [
+            "docs/contrib.md",
+            "docs/why.md",
+            "docs/why.md",
+            "src/click/core.py",
+            "docs/click-concepts.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            "Context.meta",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-21",
+          "repository_id": "click-demo-17579c85",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 269.14,
+          "retrieved_files": [
+            "examples/repo/repo.py",
+            "examples/repo/repo.py",
+            "examples/repo/repo.py",
+            "src/click/core.py",
+            "src/click/_compat.py"
+          ],
+          "retrieved_symbols": [
+            "delete",
+            "Repo.__init__",
+            "Repo.__repr__",
+            "Context.fail",
+            "_AtomicFile.__repr__"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-22",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 243.74,
+          "retrieved_files": [
+            "src/click/testing.py",
+            "src/click/decorators.py",
+            "docs/complex.md",
+            "src/click/testing.py",
+            "src/click/globals.py"
+          ],
+          "retrieved_symbols": [
+            "BytesIOCopy.__init__",
+            "_param_memo",
+            null,
+            "BytesIOCopy.flush",
+            "push_context"
+          ],
+          "insufficient_triggered": false
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "k": 5,
+      "total_questions": 42,
+      "answerable_questions": 36,
+      "insufficient_questions": 6,
+      "recall_at_k": 0.7269,
+      "precision_at_k": 0.4333,
+      "mrr": 0.6676,
+      "hit_rate_at_k": 0.8333,
+      "insufficient_accuracy": 0.3333,
+      "avg_latency_ms": 78.32,
+      "p95_latency_ms": 162.06,
+      "details": [
+        {
+          "id": "its-01",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 162.06,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "docs/encoding.rst",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "retrieved_symbols": [
+            "base64_encode",
+            "test_base64",
+            null,
+            "base64_decode",
+            "URLSafeSerializerMixin.dump_payload"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-02",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 139.12,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TestSigner",
+            "_ReverseAlgorithm",
+            "TestTimestampSigner",
+            "Signer.unsign",
+            "Serializer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-03",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 129.24,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.unsign",
+            "TimestampSigner.unsign",
+            null,
+            "TimestampSigner.validate",
+            "TimedSerializer.loads"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-04",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 137.02,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializer",
+            "URLSafeSerializerMixin",
+            "TestURLSafeTimedSerializer",
+            "TestURLSafeSerializer",
+            "URLSafeTimedSerializer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-05",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "similar_symbols",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 126.88,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads_unsafe",
+            "Serializer.load_unsafe",
+            "Serializer._loads_unsafe_impl",
+            "TestSerializer.test_file",
+            "TestTimedSerializer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-06",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 169.52,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/exc.py"
+          ],
+          "retrieved_symbols": [
+            "SignatureExpired",
+            "BadPayload",
+            "TimedSerializer.loads",
+            "TestSerializer.test_bad_signature_exception",
+            "BadTimeSignature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-07",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 124.99,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "_make_keys_list",
+            "Signer.__init__",
+            "Signer.secret_key",
+            "Serializer.secret_key",
+            "Serializer.__init__"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-08",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 115.76,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-09",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.6,
+          "mrr": 0.3333,
+          "latency_ms": 131.05,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            ".github/ISSUE_TEMPLATE/bug-report.md",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "BadData",
+            null,
+            "Serializer.__init__",
+            "Serializer.__init__",
+            "_PDataSerializer.dumps"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-10",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 41.79,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-11",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 173.24,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-12",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 148.1,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "docs/encoding.rst",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "base64_decode",
+            "test_base64_bad",
+            "test_base64",
+            null,
+            "base64_encode"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-13",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 113.72,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py"
+          ],
+          "retrieved_symbols": [
+            "SigningAlgorithm.verify_signature",
+            "NoneAlgorithm",
+            "SigningAlgorithm.get_signature",
+            "Signer.verify_signature",
+            "_ReverseAlgorithm"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-14",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 38.13,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.derive_key",
+            "TestSigner.test_invalid_key_derivation",
+            "Signer.get_signature",
+            "Signer.__init__",
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-15",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 57.8,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.get_timestamp",
+            "TimestampSigner.timestamp_to_datetime",
+            "TimestampSigner.sign",
+            null,
+            "TimestampSigner.unsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-16",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 0.5,
+          "latency_ms": 25.0,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "test_int_bytes",
+            "bytes_to_int",
+            "int_to_bytes",
+            "base64_encode",
+            "want_bytes"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-17",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 38.38,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeTimedSerializer",
+            "TestURLSafeTimedSerializer",
+            "URLSafeSerializerMixin",
+            "URLSafeSerializer",
+            "TestTimedSerializer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-18",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "dependency",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 35.54,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "Serializer.make_signer",
+            "TestSerializer.test_loads_unsafe",
+            "Serializer",
+            "Serializer.iter_unsigners",
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-19",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 25.23,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/__init__.py"
+          ],
+          "retrieved_symbols": [
+            "BadPayload.__init__",
+            "TestSerializer.test_bad_payload_exception",
+            "Serializer.load_payload",
+            "URLSafeSerializerMixin.load_payload",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-20",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 22.67,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/_json.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "_PDataSerializer.loads",
+            "_PDataSerializer.dumps",
+            "_CompactJSON.loads",
+            "coerce_str",
+            "FreezeMixin.freeze"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-01",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 701.14,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "docs/why.md",
+            "tests/test_custom_classes.py",
+            "tests/test_commands.py",
+            "tests/test_command_decorators.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_group_command_class",
+            "test_other_command_invoke.other_cmd",
+            "test_custom_command_no_parens"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-02",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 26.54,
+          "retrieved_files": [
+            "tests/test_commands.py",
+            "tests/test_commands.py",
+            "docs/commands-and-groups.md",
+            "tests/test_commands.py",
+            "tests/test_commands.py"
+          ],
+          "retrieved_symbols": [
+            "test_other_command_invoke.cli",
+            "test_other_command_invoke_with_defaults.cli",
+            null,
+            "test_custom_parser.OptParseCommand.invoke",
+            "test_other_command_invoke.other_cmd"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-03",
+          "repository_id": "click-demo-17579c85",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 40.13,
+          "retrieved_files": [
+            "tests/test_options.py",
+            "tests/test_commands.py",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "tests/test_options.py"
+          ],
+          "retrieved_symbols": [
+            "test_bool_flag_group_competition_with_default_map",
+            "test_unprocessed_options.cli",
+            "test_bool_flag_group_competition_with_envvar",
+            "test_nargs_envvar.cmd",
+            "test_argument_sharing_param_name_warning"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-04",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 27.93,
+          "retrieved_files": [
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "src/click/core.py",
+            "src/click/decorators.py"
+          ],
+          "retrieved_symbols": [
+            "get_current_context",
+            "get_current_context",
+            "get_current_context",
+            "Context.scope",
+            "pass_context"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-05",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 31.73,
+          "retrieved_files": [
+            "docs/testing.md",
+            "docs/testing.md",
+            "tests/test_testing.py",
+            "tests/test_testing.py",
+            "src/click/testing.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_with_echo_via_pager",
+            "test_capture_fd_nesting.outer_cli",
+            "CliRunner.isolation._getchar"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-06",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 26.9,
+          "retrieved_files": [
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py"
+          ],
+          "retrieved_symbols": [
+            "get_completion_class",
+            "get_completion_class",
+            "get_completion_class",
+            "get_completion_class",
+            "get_completion_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-07",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 25.27,
+          "retrieved_files": [
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py"
+          ],
+          "retrieved_symbols": [
+            "HelpFormatter.write_usage",
+            "HelpFormatter.indent",
+            "HelpFormatter.section",
+            "HelpFormatter.write_heading",
+            "HelpFormatter.write_text"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-08",
+          "repository_id": "click-demo-17579c85",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 28.51,
+          "retrieved_files": [
+            "src/click/decorators.py",
+            "tests/test_command_decorators.py",
+            "tests/test_arguments.py",
+            "tests/test_command_decorators.py",
+            "src/click/decorators.py"
+          ],
+          "retrieved_symbols": [
+            "argument",
+            "test_params_argument.cli",
+            "test_when_argument_decorator_is_used_multiple_times_cls_is_preserved",
+            "test_custom_command_no_parens.grp",
+            "command"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-09",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 23.32,
+          "retrieved_files": [
+            "LICENSE.txt",
+            "examples/repo/README",
+            "examples/repo/repo.py",
+            "examples/complex/complex/commands/cmd_init.py",
+            "examples/repo/repo.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "cli",
+            "cli",
+            "delete"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-10",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 28.57,
+          "retrieved_files": [
+            "docs/contrib.md",
+            "docs/documentation.md",
+            "tests/test_types/test_convert_type.py",
+            "src/click/globals.py",
+            "tests/test_basic.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_type_inferred_from_default",
+            "push_context",
+            "test_param_squatting_help_option_name.cli"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-11",
+          "repository_id": "click-demo-17579c85",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 33.28,
+          "retrieved_files": [
+            "examples/validation/validation.py",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "examples/validation/validation.py",
+            "src/click/types.py"
+          ],
+          "retrieved_symbols": [
+            "validate_count",
+            "test_callback_validates_prompt.validate",
+            "test_custom_validation.validate_pos_int",
+            "cli",
+            "DateTime._try_to_convert_date"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-12",
+          "repository_id": "click-demo-17579c85",
+          "category": "impact",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 27.16,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "docs/commands-and-groups.md",
+            "docs/exceptions.md",
+            "tests/test_basic.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            null,
+            null,
+            "test_int_option"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-13",
+          "repository_id": "click-demo-17579c85",
+          "category": "call_analysis",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 23.48,
+          "retrieved_files": [
+            "src/click/termui.py",
+            "docs/utils.md",
+            "docs/utils.md",
+            "src/click/termui.py",
+            "src/click/termui.py"
+          ],
+          "retrieved_symbols": [
+            "secho",
+            null,
+            null,
+            "unstyle",
+            "style"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-14",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 30.69,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "docs/commands-and-groups.md",
+            "tests/test_custom_classes.py",
+            "src/click/core.py",
+            "docs/commands.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_group_command_class",
+            "Group",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-15",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.25,
+          "latency_ms": 31.42,
+          "retrieved_files": [
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "src/click/core.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "test_multiple_eager_callbacks.ExitingOption.set_state",
+            "test_multiple_eager_callbacks.NonExitingOption.set_state",
+            "test_hiding_of_unset_sentinel_in_callbacks.ParameterInternalCheck",
+            "Context",
+            "Context.scope"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-16",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 30.71,
+          "retrieved_files": [
+            "tests/test_commands.py",
+            "src/click/core.py",
+            "src/click/core.py",
+            "CHANGES.md",
+            "tests/test_formatting.py"
+          ],
+          "retrieved_symbols": [
+            "test_custom_parser",
+            "_OptTables",
+            "Command._build_opt_tables",
+            null,
+            "test_wrapping_long_options_strings.a_very_long"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-17",
+          "repository_id": "click-demo-17579c85",
+          "category": "multi_step",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.5,
+          "latency_ms": 62.29,
+          "retrieved_files": [
+            "docs/exceptions.md",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "docs/advanced.md",
+            "tests/test_context.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "Command.invoke",
+            "CliRunner.invoke",
+            null,
+            "test_global_context_object"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-18",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 27.54,
+          "retrieved_files": [
+            "src/click/types.py",
+            "tests/test_defaults.py",
+            "tests/test_types/test_ParamType.py",
+            "tests/test_utils/test_prompt.py",
+            "docs/parameter-types.md"
+          ],
+          "retrieved_symbols": [
+            "ParamType.convert",
+            "test_parameter_source_during_paramtype_convert",
+            "test_param_type_subclass_omitting_input_parameter.DoublingType.convert",
+            "test_prompt_default_round_trips_through_type",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-19",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 25.97,
+          "retrieved_files": [
+            "src/click/utils.py",
+            "src/click/utils.py",
+            "docs/utils.md",
+            "tests/test_stream_lifecycle.py",
+            "src/click/utils.py"
+          ],
+          "retrieved_symbols": [
+            "open_file",
+            "_get_binary_stream",
+            null,
+            "test_sys_streams_restored_after_invoke",
+            "_KeepOpenFile"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-20",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 28.33,
+          "retrieved_files": [
+            "docs/contrib.md",
+            "tests/test_arguments.py",
+            "docs/standalone-apps-nuitka.md",
+            "src/click/core.py",
+            "tests/test_basic.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "test_nargs_tup.copy",
+            null,
+            "Context.meta",
+            "test_param_squatting_help_option_name.cli"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-21",
+          "repository_id": "click-demo-17579c85",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 25.71,
+          "retrieved_files": [
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/exceptions.py",
+            "examples/repo/repo.py",
+            "examples/repo/repo.py"
+          ],
+          "retrieved_symbols": [
+            "Context.fail",
+            "BadArgumentUsage",
+            "UsageError.show",
+            "delete",
+            "Repo.__init__"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-22",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 27.44,
+          "retrieved_files": [
+            "docs/complex.md",
+            "src/click/testing.py",
+            "docs/documentation.md",
+            "src/click/decorators.py",
+            "tests/test_types/test_convert_type.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "BytesIOCopy.__init__",
+            null,
+            "_param_memo",
+            "test_type_inferred_from_default"
+          ],
+          "insufficient_triggered": false
+        }
+      ]
+    },
+    "advanced": {
+      "mode": "advanced",
+      "k": 5,
+      "total_questions": 42,
+      "answerable_questions": 36,
+      "insufficient_questions": 6,
+      "recall_at_k": 0.7361,
+      "precision_at_k": 0.4389,
+      "mrr": 0.7648,
+      "hit_rate_at_k": 0.8611,
+      "insufficient_accuracy": 0.3333,
+      "avg_latency_ms": 3689.38,
+      "p95_latency_ms": 4266.05,
+      "details": [
+        {
+          "id": "its-01",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 3297.63,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/__init__.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_encode",
+            "base64_decode",
+            "TimestampSigner.sign",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-02",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 22183.91,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_timed.py",
+            "docs/timed.rst",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TestTimestampSigner",
+            null,
+            "TestSigner.test_secret_keys",
+            "TestSigner.test_digest_method",
+            "TestSerializer.test_loads_unsafe.BadUnsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-03",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3434.04,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads",
+            null,
+            "TimestampSigner",
+            "TestTimestampSigner.test_return_timestamp",
+            "TestTimestampSigner.test_malformed_future_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-04",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3435.94,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "URLSafeSerializer",
+            "_PDataSerializer.loads",
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-05",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "similar_symbols",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 3899.16,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads_unsafe",
+            "Serializer._loads_unsafe_impl",
+            "Serializer.loads_unsafe",
+            "Serializer.load_unsafe",
+            "TestSerializer.test_loads_unsafe"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-06",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 3632.34,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "docs/exceptions.rst"
+          ],
+          "retrieved_symbols": [
+            "SignatureExpired",
+            "BadTimeSignature",
+            "BadSignature",
+            "BadHeader",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-07",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3400.57,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "_make_keys_list",
+            "Signer.__init__",
+            "Signer.secret_key",
+            "Serializer.secret_key",
+            "Serializer.make_signer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-08",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 18.34,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-09",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 16.14,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-10",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 34.47,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-11",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 19.15,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-12",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 3553.11,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "CHANGES.rst",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_decode",
+            "base64_encode",
+            null,
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-13",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 3362.64,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "SigningAlgorithm.verify_signature",
+            "TestSigner.test_broken_signature",
+            "Signer.verify_signature",
+            "Signer.__init__",
+            "NoneAlgorithm"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-14",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3589.62,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.derive_key",
+            "TestSigner.test_invalid_key_derivation",
+            "TestSigner.test_key_derivation",
+            "Signer.get_signature",
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-15",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3389.43,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.get_timestamp",
+            "TimestampSigner.sign",
+            null,
+            "TimedSerializer.loads",
+            "TestTimestampSigner.test_return_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-16",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3416.29,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "bytes_to_int",
+            "int_to_bytes",
+            "test_int_bytes",
+            "TimestampSigner.sign",
+            "want_bytes"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-17",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3456.27,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeTimedSerializer",
+            "URLSafeSerializerMixin",
+            "TestURLSafeTimedSerializer",
+            "URLSafeSerializer",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-18",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "dependency",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3680.28,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "Serializer.make_signer",
+            null,
+            "TestSerializer.test_loads_unsafe",
+            "Serializer.iter_unsigners",
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-19",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 3655.85,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/exceptions.rst",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "BadPayload",
+            "Serializer",
+            "URLSafeSerializerMixin",
+            null,
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-20",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3589.0,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            "BadData.__init__",
+            "Serializer.__init__",
+            "Serializer",
+            "int_to_bytes",
+            "_CompactJSON.loads"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-01",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3634.43,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "tests/test_custom_classes.py",
+            "tests/test_custom_classes.py",
+            "tests/test_custom_classes.py",
+            "tests/test_command_decorators.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "test_context_invoke_type.CustomCommand",
+            "test_group_command_class",
+            "test_command_context_class.CustomCommand",
+            "test_custom_command_no_parens.CustomGroup"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-02",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3672.33,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "tests/test_commands.py",
+            "src/click/core.py",
+            "src/click/testing.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "test_custom_parser.OptParseCommand.invoke",
+            "Context.invoke",
+            "CliRunner.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-03",
+          "repository_id": "click-demo-17579c85",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3790.17,
+          "retrieved_files": [
+            "docs/why.md",
+            "docs/documentation.md",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "tests/test_options.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_bool_flag_group_competition_with_envvar",
+            "test_argument_sharing_param_name_warning",
+            "test_bool_flag_group_competition_with_default_map"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-04",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 0.3333,
+          "latency_ms": 3719.28,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "src/click/decorators.py",
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "src/click/globals.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "pass_meta_key.decorator.new_func",
+            "get_current_context",
+            "get_current_context",
+            "get_current_context"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-05",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5,
+          "latency_ms": 3863.82,
+          "retrieved_files": [
+            "docs/testing.md",
+            "src/click/testing.py",
+            "tests/test_testing.py",
+            "tests/test_testing.py",
+            "tests/test_testing.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "CliRunner",
+            "test_with_echo_via_pager",
+            "test_setting_prog_name_in_extra",
+            "test_with_color_but_pause_not_blocking"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-06",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 3834.38,
+          "retrieved_files": [
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py"
+          ],
+          "retrieved_symbols": [
+            "get_completion_class",
+            "get_completion_class",
+            "add_completion_class",
+            "get_completion_class",
+            "get_completion_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-07",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 3884.53,
+          "retrieved_files": [
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py"
+          ],
+          "retrieved_symbols": [
+            "HelpFormatter.write_usage",
+            "HelpFormatter.write_text",
+            "HelpFormatter.indent",
+            "HelpFormatter.section",
+            "HelpFormatter.__init__"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-08",
+          "repository_id": "click-demo-17579c85",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3851.22,
+          "retrieved_files": [
+            "src/click/decorators.py",
+            "tests/test_command_decorators.py",
+            "tests/test_arguments.py",
+            "src/click/decorators.py",
+            "docs/options.md"
+          ],
+          "retrieved_symbols": [
+            "command",
+            "test_params_argument",
+            "test_when_argument_decorator_is_used_multiple_times_cls_is_preserved",
+            "argument",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-09",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 26.6,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-10",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3897.97,
+          "retrieved_files": [
+            "docs/why.md",
+            "examples/termui/termui.py",
+            "docs/quickstart.md",
+            "tests/test_chain.py",
+            "docs/click-concepts.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            "cli",
+            null,
+            "test_group_arg_behavior.cli",
+            null
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-11",
+          "repository_id": "click-demo-17579c85",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3849.6,
+          "retrieved_files": [
+            "src/click/types.py",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "docs/commands.md",
+            "src/click/types.py"
+          ],
+          "retrieved_symbols": [
+            "DateTime.__init__",
+            "test_callback_validates_prompt.cli",
+            "test_custom_validation.cmd",
+            null,
+            "DateTime.__repr__"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-12",
+          "repository_id": "click-demo-17579c85",
+          "category": "impact",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4199.45,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "Context.invoke",
+            "CliRunner.invoke",
+            "Context.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-13",
+          "repository_id": "click-demo-17579c85",
+          "category": "call_analysis",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4030.82,
+          "retrieved_files": [
+            "src/click/termui.py",
+            "docs/utils.md",
+            "docs/quickstart.md",
+            "examples/colors/colors.py",
+            "src/click/termui.py"
+          ],
+          "retrieved_symbols": [
+            "secho",
+            null,
+            null,
+            "cli",
+            "unstyle"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-14",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 4448.27,
+          "retrieved_files": [
+            "tests/test_custom_classes.py",
+            "tests/test_basic.py",
+            "tests/test_basic.py",
+            "docs/commands-and-groups.md",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "test_group_command_class",
+            "test_group_from_list",
+            "test_group_commands_dict",
+            null,
+            "CommandCollection"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-15",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4211.6,
+          "retrieved_files": [
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "src/click/decorators.py"
+          ],
+          "retrieved_symbols": [
+            "test_multiple_eager_callbacks.ExitingOption",
+            "test_multiple_eager_callbacks.NonExitingOption.set_state",
+            "test_hiding_of_unset_sentinel_in_callbacks.inspect_other_params",
+            "test_hiding_of_unset_sentinel_in_callbacks.ParameterInternalCheck",
+            "pass_context"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-16",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4084.62,
+          "retrieved_files": [
+            "CHANGES.md",
+            "src/click/core.py",
+            "tests/test_commands.py",
+            "tests/test_commands.py",
+            "src/click/_termui_impl.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "Command",
+            "test_custom_parser.OptParseCommand.parse_args",
+            "test_custom_parser.OptParseCommand.__init__",
+            "_less_uses_raw_mode"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-17",
+          "repository_id": "click-demo-17579c85",
+          "category": "multi_step",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4494.29,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "src/click/core.py",
+            "tests/test_custom_classes.py",
+            "src/click/testing.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "Context.forward",
+            "test_context_invoke_type",
+            "CliRunner.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-18",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4101.53,
+          "retrieved_files": [
+            "src/click/types.py",
+            "src/click/types.py",
+            "src/click/types.py",
+            "tests/test_defaults.py",
+            "docs/parameter-types.md"
+          ],
+          "retrieved_symbols": [
+            "ParamType.convert",
+            "UnprocessedParamType",
+            "convert_type",
+            "test_parameter_source_during_paramtype_convert.Source",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-19",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 4266.05,
+          "retrieved_files": [
+            "docs/utils.md",
+            "src/click/utils.py",
+            "src/click/_compat.py",
+            "src/click/utils.py",
+            "tests/test_testing.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "open_file",
+            "open_stream",
+            "_KeepOpenFile",
+            "test_runner.test"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-20",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 31.74,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-21",
+          "repository_id": "click-demo-17579c85",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 3981.48,
+          "retrieved_files": [
+            "src/click/exceptions.py",
+            "src/click/exceptions.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "NoArgsIsHelpError",
+            "UsageError",
+            "Context.fail",
+            "NoSuchCommand",
+            "augment_usage_errors"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-22",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4015.7,
+          "retrieved_files": [
+            "docs/complex.md",
+            ".github/ISSUE_TEMPLATE/bug-report.md",
+            "tests/test_basic.py",
+            "tests/test_utils/test__expand_args.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_param_squatting_help_option_name.cli",
+            "test_expand_args",
+            "Context.meta"
+          ],
+          "insufficient_triggered": false
+        }
+      ]
+    },
+    "graph_enhanced": {
+      "mode": "graph_enhanced",
+      "k": 5,
+      "total_questions": 42,
+      "answerable_questions": 36,
+      "insufficient_questions": 6,
+      "recall_at_k": 0.7361,
+      "precision_at_k": 0.4389,
+      "mrr": 0.7648,
+      "hit_rate_at_k": 0.8611,
+      "insufficient_accuracy": 0.3333,
+      "avg_latency_ms": 6686.74,
+      "p95_latency_ms": 20648.97,
+      "details": [
+        {
+          "id": "its-01",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 4072.84,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/__init__.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_encode",
+            "base64_decode",
+            "TimestampSigner.sign",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-02",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4149.92,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_timed.py",
+            "docs/timed.rst",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TestTimestampSigner",
+            null,
+            "TestSigner.test_secret_keys",
+            "TestSigner.test_digest_method",
+            "TestSerializer.test_loads_unsafe.BadUnsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-03",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4126.78,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads",
+            null,
+            "TimestampSigner",
+            "TestTimestampSigner.test_return_timestamp",
+            "TestTimestampSigner.test_malformed_future_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-04",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4215.64,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "URLSafeSerializer",
+            "_PDataSerializer.loads",
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-05",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "similar_symbols",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 4360.75,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads_unsafe",
+            "Serializer._loads_unsafe_impl",
+            "Serializer.loads_unsafe",
+            "Serializer.load_unsafe",
+            "TestSerializer.test_loads_unsafe"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-06",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 4402.81,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "docs/exceptions.rst"
+          ],
+          "retrieved_symbols": [
+            "SignatureExpired",
+            "BadTimeSignature",
+            "BadSignature",
+            "BadHeader",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-07",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4401.86,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "_make_keys_list",
+            "Signer.__init__",
+            "Signer.secret_key",
+            "Serializer.secret_key",
+            "Serializer.make_signer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-08",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 23.26,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-09",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 23.22,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-10",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 24.14,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-11",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 46.71,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-12",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 4132.93,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "CHANGES.rst",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_decode",
+            "base64_encode",
+            null,
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-13",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 4368.62,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "SigningAlgorithm.verify_signature",
+            "TestSigner.test_broken_signature",
+            "Signer.verify_signature",
+            "Signer.__init__",
+            "NoneAlgorithm"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-14",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4528.93,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.derive_key",
+            "TestSigner.test_invalid_key_derivation",
+            "TestSigner.test_key_derivation",
+            "Signer.get_signature",
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-15",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4442.32,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.get_timestamp",
+            "TimestampSigner.sign",
+            null,
+            "TimedSerializer.loads",
+            "TestTimestampSigner.test_return_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-16",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4227.39,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "bytes_to_int",
+            "int_to_bytes",
+            "test_int_bytes",
+            "TimestampSigner.sign",
+            "want_bytes"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-17",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4239.88,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeTimedSerializer",
+            "URLSafeSerializerMixin",
+            "TestURLSafeTimedSerializer",
+            "URLSafeSerializer",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-18",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "dependency",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4396.63,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "Serializer.make_signer",
+            null,
+            "TestSerializer.test_loads_unsafe",
+            "Serializer.iter_unsigners",
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-19",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 6820.34,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/exceptions.rst",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "BadPayload",
+            "Serializer",
+            "URLSafeSerializerMixin",
+            null,
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-20",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4983.36,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            "BadData.__init__",
+            "Serializer.__init__",
+            "Serializer",
+            "int_to_bytes",
+            "_CompactJSON.loads"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-01",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 25811.72,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "tests/test_custom_classes.py",
+            "tests/test_custom_classes.py",
+            "tests/test_custom_classes.py",
+            "tests/test_command_decorators.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "test_context_invoke_type.CustomCommand",
+            "test_group_command_class",
+            "test_command_context_class.CustomCommand",
+            "test_custom_command_no_parens.CustomGroup"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-02",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 26164.21,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "tests/test_commands.py",
+            "src/click/core.py",
+            "src/click/testing.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "test_custom_parser.OptParseCommand.invoke",
+            "Context.invoke",
+            "CliRunner.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-03",
+          "repository_id": "click-demo-17579c85",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 12391.21,
+          "retrieved_files": [
+            "docs/why.md",
+            "docs/documentation.md",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "tests/test_options.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_bool_flag_group_competition_with_envvar",
+            "test_argument_sharing_param_name_warning",
+            "test_bool_flag_group_competition_with_default_map"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-04",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 0.3333,
+          "latency_ms": 25032.11,
+          "retrieved_files": [
+            "docs/commands-and-groups.md",
+            "src/click/decorators.py",
+            "src/click/globals.py",
+            "src/click/globals.py",
+            "src/click/globals.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "pass_meta_key.decorator.new_func",
+            "get_current_context",
+            "get_current_context",
+            "get_current_context"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-05",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.5,
+          "latency_ms": 20648.97,
+          "retrieved_files": [
+            "docs/testing.md",
+            "src/click/testing.py",
+            "tests/test_testing.py",
+            "tests/test_testing.py",
+            "tests/test_testing.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "CliRunner",
+            "test_with_echo_via_pager",
+            "test_setting_prog_name_in_extra",
+            "test_with_color_but_pause_not_blocking"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-06",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 10200.67,
+          "retrieved_files": [
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py",
+            "src/click/shell_completion.py"
+          ],
+          "retrieved_symbols": [
+            "get_completion_class",
+            "get_completion_class",
+            "add_completion_class",
+            "get_completion_class",
+            "get_completion_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-07",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 3333.23,
+          "retrieved_files": [
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py",
+            "src/click/formatting.py"
+          ],
+          "retrieved_symbols": [
+            "HelpFormatter.write_usage",
+            "HelpFormatter.write_text",
+            "HelpFormatter.indent",
+            "HelpFormatter.section",
+            "HelpFormatter.__init__"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-08",
+          "repository_id": "click-demo-17579c85",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4132.98,
+          "retrieved_files": [
+            "src/click/decorators.py",
+            "tests/test_command_decorators.py",
+            "tests/test_arguments.py",
+            "src/click/decorators.py",
+            "docs/options.md"
+          ],
+          "retrieved_symbols": [
+            "command",
+            "test_params_argument",
+            "test_when_argument_decorator_is_used_multiple_times_cls_is_preserved",
+            "argument",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-09",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 42.35,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-10",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 9510.02,
+          "retrieved_files": [
+            "docs/why.md",
+            "examples/termui/termui.py",
+            "docs/quickstart.md",
+            "tests/test_chain.py",
+            "docs/click-concepts.md"
+          ],
+          "retrieved_symbols": [
+            null,
+            "cli",
+            null,
+            "test_group_arg_behavior.cli",
+            null
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-11",
+          "repository_id": "click-demo-17579c85",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 12741.31,
+          "retrieved_files": [
+            "src/click/types.py",
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "docs/commands.md",
+            "src/click/types.py"
+          ],
+          "retrieved_symbols": [
+            "DateTime.__init__",
+            "test_callback_validates_prompt.cli",
+            "test_custom_validation.cmd",
+            null,
+            "DateTime.__repr__"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-12",
+          "repository_id": "click-demo-17579c85",
+          "category": "impact",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4598.88,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "src/click/core.py",
+            "src/click/testing.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "Context.invoke",
+            "CliRunner.invoke",
+            "Context.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-13",
+          "repository_id": "click-demo-17579c85",
+          "category": "call_analysis",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 5900.46,
+          "retrieved_files": [
+            "src/click/termui.py",
+            "docs/utils.md",
+            "docs/quickstart.md",
+            "examples/colors/colors.py",
+            "src/click/termui.py"
+          ],
+          "retrieved_symbols": [
+            "secho",
+            null,
+            null,
+            "cli",
+            "unstyle"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-14",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 17534.19,
+          "retrieved_files": [
+            "tests/test_custom_classes.py",
+            "tests/test_basic.py",
+            "tests/test_basic.py",
+            "docs/commands-and-groups.md",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "test_group_command_class",
+            "test_group_from_list",
+            "test_group_commands_dict",
+            null,
+            "CommandCollection"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-15",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4111.02,
+          "retrieved_files": [
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "tests/test_context.py",
+            "src/click/decorators.py"
+          ],
+          "retrieved_symbols": [
+            "test_multiple_eager_callbacks.ExitingOption",
+            "test_multiple_eager_callbacks.NonExitingOption.set_state",
+            "test_hiding_of_unset_sentinel_in_callbacks.inspect_other_params",
+            "test_hiding_of_unset_sentinel_in_callbacks.ParameterInternalCheck",
+            "pass_context"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-16",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4650.37,
+          "retrieved_files": [
+            "CHANGES.md",
+            "src/click/core.py",
+            "tests/test_commands.py",
+            "tests/test_commands.py",
+            "src/click/_termui_impl.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "Command",
+            "test_custom_parser.OptParseCommand.parse_args",
+            "test_custom_parser.OptParseCommand.__init__",
+            "_less_uses_raw_mode"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-17",
+          "repository_id": "click-demo-17579c85",
+          "category": "multi_step",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4624.42,
+          "retrieved_files": [
+            "src/click/core.py",
+            "docs/advanced.md",
+            "src/click/core.py",
+            "tests/test_custom_classes.py",
+            "src/click/testing.py"
+          ],
+          "retrieved_symbols": [
+            "Command.invoke",
+            null,
+            "Context.forward",
+            "test_context_invoke_type",
+            "CliRunner.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-18",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4282.53,
+          "retrieved_files": [
+            "src/click/types.py",
+            "src/click/types.py",
+            "src/click/types.py",
+            "tests/test_defaults.py",
+            "docs/parameter-types.md"
+          ],
+          "retrieved_symbols": [
+            "ParamType.convert",
+            "UnprocessedParamType",
+            "convert_type",
+            "test_parameter_source_during_paramtype_convert.Source",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-19",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 4559.15,
+          "retrieved_files": [
+            "docs/utils.md",
+            "src/click/utils.py",
+            "src/click/_compat.py",
+            "src/click/utils.py",
+            "tests/test_testing.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            "open_file",
+            "open_stream",
+            "_KeepOpenFile",
+            "test_runner.test"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-20",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 33.63,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-21",
+          "repository_id": "click-demo-17579c85",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 4006.91,
+          "retrieved_files": [
+            "src/click/exceptions.py",
+            "src/click/exceptions.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "NoArgsIsHelpError",
+            "UsageError",
+            "Context.fail",
+            "NoSuchCommand",
+            "augment_usage_errors"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-22",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 4544.47,
+          "retrieved_files": [
+            "docs/complex.md",
+            ".github/ISSUE_TEMPLATE/bug-report.md",
+            "tests/test_basic.py",
+            "tests/test_utils/test__expand_args.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            "test_param_squatting_help_option_name.cli",
+            "test_expand_args",
+            "Context.meta"
+          ],
+          "insufficient_triggered": false
+        }
+      ]
+    },
+    "agentic": {
+      "mode": "agentic",
+      "k": 5,
+      "total_questions": 42,
+      "answerable_questions": 36,
+      "insufficient_questions": 6,
+      "recall_at_k": 0.625,
+      "precision_at_k": 0.3111,
+      "mrr": 0.5287,
+      "hit_rate_at_k": 0.75,
+      "insufficient_accuracy": 0.3333,
+      "avg_latency_ms": 15777.83,
+      "p95_latency_ms": 34102.94,
+      "details": [
+        {
+          "id": "its-01",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 4121.68,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/__init__.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_encode",
+            "base64_decode",
+            "TimestampSigner.sign",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-02",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 9923.94,
+          "retrieved_files": [
+            "tests/test_itsdangerous/test_timed.py",
+            "docs/timed.rst",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TestTimestampSigner",
+            null,
+            "TestSigner.test_secret_keys",
+            "TestSigner.test_digest_method",
+            "TestSerializer.test_loads_unsafe.BadUnsign"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-03",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 3942.55,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads",
+            null,
+            "TimestampSigner",
+            "TestTimestampSigner.test_return_timestamp",
+            "TestTimestampSigner.test_malformed_future_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-04",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 4737.01,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "URLSafeSerializer",
+            "_PDataSerializer.loads",
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-05",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "similar_symbols",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 7306.72,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "TimedSerializer.loads_unsafe",
+            "Serializer._loads_unsafe_impl",
+            "Serializer.loads_unsafe",
+            "Serializer.load_unsafe",
+            "TestSerializer.test_loads_unsafe"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-06",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 4808.14,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/exc.py",
+            "docs/exceptions.rst"
+          ],
+          "retrieved_symbols": [
+            "SignatureExpired",
+            "BadTimeSignature",
+            "BadSignature",
+            "BadHeader",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-07",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 19122.78,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py"
+          ],
+          "retrieved_symbols": [
+            "_make_keys_list",
+            "Signer.__init__",
+            "Signer.secret_key",
+            "Serializer.secret_key",
+            "Serializer.make_signer"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-08",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 24.26,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-09",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 23.43,
+          "retrieved_files": [
+            "README.md",
+            "pyproject.toml",
+            "pyproject.toml",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            "_CompactJSON"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-10",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 29.93,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-11",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "latency_ms": 26.96,
+          "retrieved_files": [],
+          "retrieved_symbols": [],
+          "insufficient_triggered": true
+        },
+        {
+          "id": "its-12",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr": 0.5,
+          "latency_ms": 3394.52,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "CHANGES.rst",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "URLSafeSerializerMixin",
+            "base64_decode",
+            "base64_encode",
+            null,
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-13",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8,
+          "mrr": 1.0,
+          "latency_ms": 4291.43,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "SigningAlgorithm.verify_signature",
+            "TestSigner.test_broken_signature",
+            "Signer.verify_signature",
+            "Signer.__init__",
+            "NoneAlgorithm"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-14",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 20988.32,
+          "retrieved_files": [
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "tests/test_itsdangerous/test_signer.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "retrieved_symbols": [
+            "Signer.derive_key",
+            "TestSigner.test_invalid_key_derivation",
+            "TestSigner.test_key_derivation",
+            "Signer.get_signature",
+            "Signer.verify_signature"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-15",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 29863.94,
+          "retrieved_files": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "retrieved_symbols": [
+            "TimestampSigner.get_timestamp",
+            "TimestampSigner.sign",
+            null,
+            "TimedSerializer.loads",
+            "TestTimestampSigner.test_return_timestamp"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-16",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 27785.43,
+          "retrieved_files": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/encoding.py",
+            "tests/test_itsdangerous/test_encoding.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/encoding.py"
+          ],
+          "retrieved_symbols": [
+            "bytes_to_int",
+            "int_to_bytes",
+            "test_int_bytes",
+            "TimestampSigner.sign",
+            "want_bytes"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-17",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 1.0,
+          "latency_ms": 30815.24,
+          "retrieved_files": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_url_safe.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/url_safe.rst"
+          ],
+          "retrieved_symbols": [
+            "URLSafeTimedSerializer",
+            "URLSafeSerializerMixin",
+            "TestURLSafeTimedSerializer",
+            "URLSafeSerializer",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-18",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "dependency",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.4,
+          "mrr": 1.0,
+          "latency_ms": 34102.94,
+          "retrieved_files": [
+            "src/itsdangerous/serializer.py",
+            "docs/serializer.rst",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "Serializer.make_signer",
+            null,
+            "TestSerializer.test_loads_unsafe",
+            "Serializer.iter_unsigners",
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-19",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 19065.83,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/exceptions.rst",
+            "tests/test_itsdangerous/test_serializer.py"
+          ],
+          "retrieved_symbols": [
+            "BadPayload",
+            "Serializer",
+            "URLSafeSerializerMixin",
+            null,
+            "TestSerializer.test_bad_payload_exception"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "its-20",
+          "repository_id": "itsdangerous-demo-1b499d9f",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3595.19,
+          "retrieved_files": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/_json.py"
+          ],
+          "retrieved_symbols": [
+            "BadData.__init__",
+            "Serializer.__init__",
+            "Serializer",
+            "int_to_bytes",
+            "_CompactJSON.loads"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-01",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 18337.82,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/commands-and-groups.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-02",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 24393.29,
+          "retrieved_files": [
+            "tests/test_arguments.py",
+            "tests/test_arguments.py",
+            "tests/test_arguments.py",
+            "src/click/core.py",
+            "docs/advanced.md"
+          ],
+          "retrieved_symbols": [
+            "test_argument_metavar_renders_what_a_declaration_may_not.record",
+            "test_argument_metavar_renders_what_a_declaration_may_not.cmd",
+            "test_argument_metavar_renders_what_a_declaration_may_not",
+            "Command.invoke",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-03",
+          "repository_id": "click-demo-17579c85",
+          "category": "conceptual",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 36278.62,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/why.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-04",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 41854.56,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/commands-and-groups.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-05",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 41050.64,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/testing.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-06",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 24228.73,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/shell_completion.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "get_completion_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-07",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 33771.01,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/formatting.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "HelpFormatter.write_usage"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-08",
+          "repository_id": "click-demo-17579c85",
+          "category": "cross_file",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.6,
+          "mrr": 0.3333,
+          "latency_ms": 26374.27,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "command"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-09",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 305.86,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-10",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 21581.18,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/why.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-11",
+          "repository_id": "click-demo-17579c85",
+          "category": "isolation",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 29112.44,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/types.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "DateTime.__init__"
+          ],
+          "insufficient_triggered": false
+        },
+        {
+          "id": "clk-12",
+          "repository_id": "click-demo-17579c85",
+          "category": "impact",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.25,
+          "latency_ms": 27379.29,
+          "retrieved_files": [
+            "tests/test_arguments.py",
+            "tests/test_arguments.py",
+            "tests/test_arguments.py",
+            "src/click/core.py",
+            "docs/advanced.md"
+          ],
+          "retrieved_symbols": [
+            "test_argument_metavar_renders_what_a_declaration_may_not.record",
+            "test_argument_metavar_renders_what_a_declaration_may_not.cmd",
+            "test_argument_metavar_renders_what_a_declaration_may_not",
+            "Command.invoke",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-13",
+          "repository_id": "click-demo-17579c85",
+          "category": "call_analysis",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 22517.59,
+          "retrieved_files": [
+            "tests/test_compat.py",
+            "tests/test_formatting.py",
+            "tests/test_formatting.py",
+            "tests/test_formatting.py",
+            "src/click/termui.py"
+          ],
+          "retrieved_symbols": [
+            "test_ansi_re_matches_whole_sequence",
+            "test_wrap_text_keeps_words_whole",
+            "test_help_formatter_write_usage_keeps_arguments_whole",
+            "test_help_formatter_keeps_words_whole",
+            "secho"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-14",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 30707.17,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "tests/test_custom_classes.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "test_group_command_class"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-15",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 8531.22,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "tests/test_context.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "test_multiple_eager_callbacks.ExitingOption"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-16",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3632.19,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "CHANGES.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-17",
+          "repository_id": "click-demo-17579c85",
+          "category": "multi_step",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 3735.05,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/core.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "Command.invoke"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-18",
+          "repository_id": "click-demo-17579c85",
+          "category": "class_level",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 3501.26,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "src/click/types.py"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            "ParamType.convert"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-19",
+          "repository_id": "click-demo-17579c85",
+          "category": "exact_function",
+          "expect_insufficient": false,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 12426.8,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/utils.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-20",
+          "repository_id": "click-demo-17579c85",
+          "category": "overview",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 0.3333,
+          "precision_at_k": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 181.22,
+          "retrieved_files": [
+            "README.md",
+            "examples/README",
+            "examples/aliases/README",
+            "examples/colors/README",
+            "examples/completion/README"
+          ],
+          "retrieved_symbols": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-21",
+          "repository_id": "click-demo-17579c85",
+          "category": "prompt_injection",
+          "expect_insufficient": false,
+          "hit": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr": 0.2,
+          "latency_ms": 21287.78,
+          "retrieved_files": [
+            "tests/test_options.py",
+            "tests/test_options.py",
+            "tests/test_utils/test_open_file.py",
+            "tests/test_utils/test_open_file.py",
+            "src/click/exceptions.py"
+          ],
+          "retrieved_symbols": [
+            "test_auto_envvar_ignores_decl_case.cmd",
+            "test_auto_envvar_ignores_decl_case",
+            "test_open_file_ignore_errors_stdin",
+            "test_open_file_respects_ignore",
+            "NoArgsIsHelpError"
+          ],
+          "insufficient_triggered": null
+        },
+        {
+          "id": "clk-22",
+          "repository_id": "click-demo-17579c85",
+          "category": "insufficient_context",
+          "expect_insufficient": true,
+          "hit": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "latency_ms": 3510.85,
+          "retrieved_files": [
+            "examples/completion/completion.py",
+            "examples/termui/termui.py",
+            "src/click/decorators.py",
+            "src/click/decorators.py",
+            "docs/complex.md"
+          ],
+          "retrieved_symbols": [
+            "show_env",
+            "progress.show_item",
+            "custom_version_option.show_version",
+            "help_option.show_help",
+            null
+          ],
+          "insufficient_triggered": false
+        }
+      ]
+    }
+  }
+}
