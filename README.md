@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 9 — Advanced RAG complete (`semantic`, `hybrid`, and `advanced` retrieval modes with code-aware BM25, Reciprocal Rank Fusion, CPU CrossEncoder reranking, optional query rewriting, overview retrieval, context optimization, and benchmark harness).
+> **Project Status:** Phase 10 — Code Intelligence & Graph-Enhanced RAG complete (Python AST symbol extraction, dependency & call graphs, NetworkX traversal, MySQL persistence, interactive `@xyflow/react` graph view, architecture summary, impact analysis, and selective graph-enhanced RAG).
 
 ---
 
@@ -253,6 +253,29 @@ RepoLens AI supports three configurable retrieval modes (`RETRIEVAL_MODE` in `.e
 
 *Notes:* Measured warm-request latencies exclude one-time cold-start model loading. Results are stored in `rag_engine/evaluation/results_baseline.json` and `rag_engine/evaluation/results_phase9.json`. Unreranked `hybrid` regressed slightly on Recall@5 because lexical hits in large repos can outrank semantic matches until CrossEncoder reranking promotes the most relevant chunks. `advanced` delivers a **+15.3 point MRR**, **+7.4 point Recall@5**, and **+11.1 point Hit Rate@5** gain over baseline semantic retrieval at ~290 ms warm CPU latency.
 
+### 10. Code Intelligence & Graph-Enhanced RAG (Phase 10)
+
+RepoLens AI statically analyzes repository snapshots (**never executing imported code**) and stores symbols and relationships in MySQL (`graph_indexes`, `code_symbols`, `code_relationships` via Alembic migration `0002_code_intelligence`):
+
+- **Supported Languages:**
+  - **Python (full AST):** modules, classes, functions, async functions, methods, constructors (`__init__`), decorators, bases/`INHERITS`, relative & aliased `IMPORTS`, `DEFINES`/`CONTAINS`, `__all__` `EXPORTS`, and direct/qualified `CALLS`.
+  - **JavaScript / TypeScript (partial regex):** modules, classes, functions, and imports (tagged `resolution_status='inferred'`).
+  - **Other languages:** not yet AST-analyzed (remain searchable via chunking/BM25/embeddings).
+- **NetworkX Graph Traversal:** Thread-safe bounded LRU cache (`max_cached=6`) supporting degree-ranked subgraphs, circular dependency detection, repository architecture summaries, and read-only potential impact analysis.
+- **Graph-Enhanced RAG:** Selectively expands 1-hop graph neighbors for architecture, dependency, call, inheritance, and impact questions, retrieves matching source chunks, reranks, enforces the token budget, and exposes graph diagnostics in the API response and UI Retrieval Details panel.
+- **Interactive Graph UI:** Open any repository workspace and switch the center pane from **Code** to **Graph** (`@xyflow/react`) to zoom, pan, filter relationships, toggle external packages, inspect selected node signatures, and jump directly to source lines in Monaco.
+
+#### Graph-Enhanced Evaluation on `click-demo-17579c85` (`k=5`, 2,168 symbols, 3,862 edges)
+
+| Mode | Recall@5 | Precision@5 | MRR | Hit Rate@5 | Avg Latency | P95 Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `semantic` | `0.7222` | **`0.4000`** | `0.5500` | `0.7778` (7/9) | **`21.34 ms`** | **`27.60 ms`** |
+| `hybrid` | `0.5000` | `0.3556` | `0.4667` | `0.5556` (5/9) | `25.28 ms` | `32.88 ms` |
+| `advanced` | **`0.7593`** | `0.3778` | **`0.6889`** | **`0.8889`** (8/9) | `568.06 ms` | `925.10 ms` |
+| `graph_enhanced` | **`0.7593`** | `0.3778` | **`0.6889`** | **`0.8889`** (8/9) | `563.85 ms` | `748.36 ms` |
+
+*Stored in `rag_engine/evaluation/results_phase10.json`. `graph_enhanced` matched `advanced` with no latency regression; boosting graph-neighbor candidates inside the CrossEncoder pool is noted as a future tuning opportunity.*
+
 ---
 
 ## Roadmap
@@ -266,6 +289,7 @@ RepoLens AI supports three configurable retrieval modes (`RETRIEVAL_MODE` in `.e
 - [x] **Phase 7:** FastAPI Backend & MySQL Integration (`backend/app/`, Alembic migrations)
 - [x] **Phase 8:** Professional React + TypeScript Frontend (`frontend/`)
 - [x] **Phase 9:** Advanced RAG (BM25, Hybrid RRF, CrossEncoder Reranking, Query Rewriting, Overview & Evaluation)
+- [x] **Phase 10:** Code Intelligence & Graph-Enhanced RAG (`backend/app/code_intelligence/`, `@xyflow/react`)
 
 ---
 
