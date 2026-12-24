@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 6 — Basic RAG Pipeline & Groq LLM Integration complete (`ingestion`, `parsers`, `chunking`, `embeddings`, `retrieval`, `generation`, and `cli.py` implemented). FastAPI backend, React frontend, and advanced RAG techniques are planned for subsequent phases.
+> **Project Status:** Phase 7 — FastAPI Backend & MySQL Integration complete (`rag_engine`, `cli.py`, and `backend/app/` implemented with Alembic migrations). React frontend and advanced RAG techniques are planned for subsequent phases.
 
 ---
 
@@ -180,6 +180,26 @@ End-to-end RAG + Groq test (requires Docker Qdrant and `GROQ_API_KEY` in `.env`)
 .\.venv\Scripts\python.exe cli.py ask --repo-id demo-repo --question "Explain the main entry point" --language python --model openai/gpt-oss-120b
 ```
 
+### 7. Run MySQL Migrations & Start FastAPI Backend (Phase 7)
+
+Run Alembic migrations against your local `repolens_db` database:
+
+```powershell
+Push-Location backend
+..\.venv\Scripts\alembic.exe upgrade head
+Pop-Location
+```
+
+Start the FastAPI backend (bound to localhost):
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Open interactive API documentation:
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Health Check: `http://127.0.0.1:8000/health`
+
 ---
 
 ## Roadmap
@@ -190,7 +210,8 @@ End-to-end RAG + Groq test (requires Docker Qdrant and `GROQ_API_KEY` in `.env`)
 - [x] **Phase 4:** Embedding Generation (`rag_engine/embeddings/`, `all-MiniLM-L6-v2`, 384-dim, CPU lazy loading)
 - [x] **Phase 5:** Qdrant Vector Database & Semantic Search (`rag_engine/retrieval/`, `docker-compose.yml`)
 - [x] **Phase 6:** Basic RAG Pipeline, Source Citations & Groq LLM Integration (`rag_engine/generation/`, `cli.py`)
-- [ ] **Phase 7:** Backend API (FastAPI), Frontend UI & Advanced RAG
+- [x] **Phase 7:** FastAPI Backend & MySQL Integration (`backend/app/`, Alembic migrations)
+- [ ] **Phase 8:** React Frontend & Advanced RAG
 
 ---
 

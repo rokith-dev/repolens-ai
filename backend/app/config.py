@@ -1,0 +1,109 @@
+"""Environment-backed configuration for the RepoLens AI FastAPI backend."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dotenv import load_dotenv
+from sqlalchemy.engine import URL
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+@dataclass(frozen=True)
+class BackendSettings:
+    """Typed configuration loaded from ``.env`` and process environment."""
+
+    app_name: str = "RepoLens AI"
+    app_env: str = "development"
+    app_host: str = "127.0.0.1"
+    app_port: int = 8000
+    cors_origins: tuple[str, ...] = ("http://localhost:3000", "http://127.0.0.1:3000")
+
+    mysql_host: str = "localhost"
+    mysql_port: int = 3306
+    mysql_user: str = "root"
+    mysql_password: str = field(default="", repr=False)
+    mysql_database: str = "repolens_db"
+
+    qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_collection_name: str = "repolens_code_chunks"
+    qdrant_vector_size: int = 384
+    qdrant_api_key: str | None = field(default=None, repr=False)
+
+    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_dimension: int = 384
+    embedding_batch_size: int = 32
+    embedding_device: str = "cpu"
+
+    groq_model: str = "openai/gpt-oss-120b"
+    max_upload_size_mb: int = 200
+    upload_dir: Path = PROJECT_ROOT / "data" / "uploads"
+
+    default_top_k: int = 5
+    similarity_threshold: float = 0.25
+
+    @property
+    def max_upload_size_bytes(self) -> int:
+        return self.max_upload_size_mb * 1024 * 1024
+
+    def build_mysql_url(self) -> URL:
+        """Build a SQLAlchemy MySQL URL that safely escapes password characters."""
+        return URL.create(
+            drivername="mysql+pymysql",
+            username=self.mysql_user,
+            password=self.mysql_password,
+            host=self.mysql_host,
+            port=self.mysql_port,
+            database=self.mysql_database,
+            query={"charset": "utf8mb4"},
+        )
+
+    @classmethod
+    def from_env(cls, env_path: str | Path | None = None) -> BackendSettings:
+        """Load settings from ``.env`` without overriding existing env vars."""
+        target_env = Path(env_path) if env_path is not None else PROJECT_ROOT / ".env"
+        if target_env.exists():
+            load_dotenv(dotenv_path=target_env, override=False)
+
+        raw_origins = os.getenv(
+            "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        )
+        origins = tuple(
+            origin.strip() for origin in raw_origins.split(",") if origin.strip()
+        ) or ("http://localhost:3000",)
+
+        raw_upload_dir = os.getenv("UPLOAD_DIR", "./data/uploads").strip()
+        upload_dir = Path(raw_upload_dir)
+        if not upload_dir.is_absolute():
+            upload_dir = (PROJECT_ROOT / upload_dir).resolve()
+
+        return cls(
+            app_name=os.getenv("APP_NAME", "RepoLens AI").strip(),
+            app_env=os.getenv("APP_ENV", "development").strip(),
+            app_host=os.getenv("APP_HOST", "127.0.0.1").strip(),
+            app_port=int(os.getenv("APP_PORT", "8000")),
+            cors_origins=origins,
+            mysql_host=os.getenv("MYSQL_HOST", "localhost").strip(),
+            mysql_port=int(os.getenv("MYSQL_PORT", "3306")),
+            mysql_user=os.getenv("MYSQL_USER", "root").strip(),
+            mysql_password=os.getenv("MYSQL_PASSWORD", ""),
+            mysql_database=os.getenv("MYSQL_DATABASE", "repolens_db").strip(),
+            qdrant_url=os.getenv("QDRANT_URL", "http://127.0.0.1:6333").strip(),
+            qdrant_collection_name=os.getenv(
+                "QDRANT_COLLECTION_NAME", "repolens_code_chunks"
+            ).strip(),
+            qdrant_vector_size=int(os.getenv("QDRANT_VECTOR_SIZE", "384")),
+            qdrant_api_key=os.getenv("QDRANT_API_KEY") or None,
+            embedding_model=os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2").strip(),
+            embedding_dimension=int(os.getenv("EMBEDDING_DIMENSION", "384")),
+            embedding_batch_size=int(os.getenv("EMBEDDING_BATCH_SIZE", "32")),
+            embedding_device=os.getenv("EMBEDDING_DEVICE", "cpu").strip(),
+            groq_model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip(),
+            max_upload_size_mb=int(os.getenv("MAX_REPO_SIZE_MB", "200")),
+            upload_dir=upload_dir,
+            default_top_k=int(os.getenv("TOP_K_RETRIEVAL", "5")),
+            similarity_threshold=float(os.getenv("SIMILARITY_THRESHOLD", "0.25")),
+        )

@@ -7,3 +7,12 @@ qdrant-client==1.13.3
 # LLM Integration & Env Loading (Phase 6)
 groq>=0.15.0,<2.0.0
 python-dotenv>=1.0.0,<2.0.0
+
+# FastAPI Backend & MySQL Integration (Phase 7)
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.32.0,<1.0.0
+sqlalchemy>=2.0.0,<3.0.0
+pymysql>=1.1.0,<2.0.0
+cryptography>=42.0.0
+alembic>=1.13.0,<2.0.0
+python-multipart>=0.0.9
