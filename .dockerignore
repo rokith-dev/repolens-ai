@@ -1,0 +1,41 @@
+# Git & metadata
+.git/
+.github/
+.gitignore
+README.md
+LICENSE
+Screenshots/
+docs/
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & virtualenvs
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node & build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+*.tsbuildinfo
+
+# Local data, snapshots, caches & models
+data/
+uploads/
+models/
+hf_cache/
+*.db
+*.sqlite*
+*.zip
+*.log
