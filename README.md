@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 8 — Professional Frontend complete (`rag_engine/`, `cli.py`, `backend/app/`, and `frontend/` implemented). Advanced RAG techniques (hybrid search, reranking, agentic RAG) are planned for subsequent phases.
+> **Project Status:** Phase 9 — Advanced RAG complete (`semantic`, `hybrid`, and `advanced` retrieval modes with code-aware BM25, Reciprocal Rank Fusion, CPU CrossEncoder reranking, optional query rewriting, overview retrieval, context optimization, and benchmark harness).
 
 ---
 
@@ -233,6 +233,26 @@ npm run build
 - **Source File API:** Read-only `GET /repositories/{id}/files/content?path=...` serves validated snapshot files (`data/snapshots/<repo_id>/`) with traversal, symlink, sensitive-file, binary, and size guards. If a snapshot is unavailable (e.g., older repositories indexed before snapshot retention), the viewer displays the citation snippet and notes full source unavailability.
 - **Known Limitations:** No authentication/billing/public deployment yet; no token streaming (uses real backend JSON responses); broad-question retrieval improvements belong to Phase 9.
 
+### 9. Advanced RAG Architecture & Benchmarks (Phase 9)
+
+RepoLens AI supports three configurable retrieval modes (`RETRIEVAL_MODE` in `.env` or per-request in the UI/API):
+
+- **`semantic`:** Dense cosine similarity search via Qdrant (`all-MiniLM-L6-v2`, 384-dim). Fast baseline for conceptual questions.
+- **`hybrid`:** Combines dense Qdrant retrieval with **code-aware BM25 keyword search** (`snake_case`, `camelCase`, `PascalCase`, dotted identifiers like `Command.invoke`, file paths, and stopword filtering) using **Reciprocal Rank Fusion (RRF)**:
+  $$\text{RRF score}(d) = \sum_{r \in \{\text{dense}, \text{bm25}\}} \frac{1}{k + \text{rank}_r(d)} \quad (k = 60)$$
+  Raw cosine similarity and BM25 scores are never added directly because they live on different scales.
+- **`advanced`:** Adds optional Groq **query rewriting** (strict JSON validation, bypassed for exact symbol lookups), **repository overview retrieval** (prioritizes README, config, and diverse core modules), **CrossEncoder reranking** (`cross-encoder/ms-marco-MiniLM-L-6-v2`, lazy-loaded on CPU with `max_candidates=12`, `max_length=256`, graceful fallback to RRF), and **context optimization** (overlap suppression, diversity, token budget, and citation assignment *after* final selection).
+
+#### Actual Benchmark Results (22 verified questions across `itsdangerous` & `click`, `k=5`, warm CPU)
+
+| Mode | Recall@5 | Precision@5 | MRR | Hit Rate@5 | Insuff. Acc | Avg Latency | P95 Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `semantic` (baseline) | `0.7685` | **`0.5333`** | `0.6639` | `0.8333` (15/18) | `0.5000` | **`21.89 ms`** | **`32.55 ms`** |
+| `hybrid` (BM25 + RRF) | `0.6574` | `0.4222` | `0.5991` | `0.7222` (13/18) | `0.5000` | `26.91 ms` | `44.31 ms` |
+| `advanced` (RRF + CrossEncoder + Overview) | **`0.8426`** | `0.4333` | **`0.8167`** | **`0.9444`** (17/18) | `0.5000` | `289.59 ms` | `378.50 ms` |
+
+*Notes:* Measured warm-request latencies exclude one-time cold-start model loading. Results are stored in `rag_engine/evaluation/results_baseline.json` and `rag_engine/evaluation/results_phase9.json`. Unreranked `hybrid` regressed slightly on Recall@5 because lexical hits in large repos can outrank semantic matches until CrossEncoder reranking promotes the most relevant chunks. `advanced` delivers a **+15.3 point MRR**, **+7.4 point Recall@5**, and **+11.1 point Hit Rate@5** gain over baseline semantic retrieval at ~290 ms warm CPU latency.
+
 ---
 
 ## Roadmap
@@ -245,7 +265,7 @@ npm run build
 - [x] **Phase 6:** Basic RAG Pipeline, Source Citations & Groq LLM Integration (`rag_engine/generation/`, `cli.py`)
 - [x] **Phase 7:** FastAPI Backend & MySQL Integration (`backend/app/`, Alembic migrations)
 - [x] **Phase 8:** Professional React + TypeScript Frontend (`frontend/`)
-- [ ] **Phase 9:** Advanced RAG (Hybrid Search, Reranking & Evaluation)
+- [x] **Phase 9:** Advanced RAG (BM25, Hybrid RRF, CrossEncoder Reranking, Query Rewriting, Overview & Evaluation)
 
 ---
 
