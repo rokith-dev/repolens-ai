@@ -102,7 +102,26 @@ export interface ActivityJobListResponse {
   offset: number;
 }
 
-export type RetrievalMode = "semantic" | "hybrid" | "advanced";
+export type RetrievalMode = "semantic" | "hybrid" | "advanced" | "agentic";
+
+export interface AgentStepResponse {
+  step_index: number;
+  tool_name: string;
+  status: string;
+  duration_ms: number;
+  evidence_count: number;
+  summary: string;
+  error_message: string | null;
+}
+
+export interface AgentMetadataResponse {
+  run_id: string;
+  task_type: string;
+  termination_reason: string;
+  iteration_count: number;
+  tool_call_count: number;
+  steps: AgentStepResponse[];
+}
 
 export interface CitationResponse {
   citation_id: string;
@@ -237,6 +256,7 @@ export interface ChatResponse {
   response_time_seconds: number;
   created_at: string;
   retrieval?: RetrievalMetadataResponse | null;
+  agent?: AgentMetadataResponse | null;
 }
 
 export interface ChatHistoryItem {

@@ -55,7 +55,8 @@ export function loadPreferences(): AppPreferences {
       retrievalMode:
         parsed.retrievalMode === "semantic" ||
         parsed.retrievalMode === "hybrid" ||
-        parsed.retrievalMode === "advanced"
+        parsed.retrievalMode === "advanced" ||
+        parsed.retrievalMode === "agentic"
           ? parsed.retrievalMode
           : "hybrid",
       showExplorerByDefault:

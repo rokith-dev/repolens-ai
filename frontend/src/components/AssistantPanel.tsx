@@ -19,6 +19,7 @@ import { extractApiError } from "../lib/api";
 import { buildCitationLookup, linkifyCitations } from "../lib/citations";
 import { cn, formatDuration, formatRelativeTime } from "../lib/utils";
 import type {
+  AgentMetadataResponse,
   ChatHistoryItem,
   CitationResponse,
   RetrievalMetadataResponse,
@@ -133,7 +134,11 @@ export function AssistantPanel({
   const [retrievalByQuestion, setRetrievalByQuestion] = useState<
     Record<string, RetrievalMetadataResponse>
   >({});
+  const [agentByQuestion, setAgentByQuestion] = useState<
+    Record<string, AgentMetadataResponse>
+  >({});
   const [expandedDetails, setExpandedDetails] = useState<Set<string>>(new Set());
+  const [expandedAgent, setExpandedAgent] = useState<Set<string>>(new Set());
   const [lastError, setLastError] = useState<string | null>(null);
   const [lastFailedQuestion, setLastFailedQuestion] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -206,6 +211,12 @@ export function AssistantPanel({
         setRetrievalByQuestion((prev) => ({
           ...prev,
           [`msg-${response.message_id}`]: response.retrieval!,
+        }));
+      }
+      if (response.agent) {
+        setAgentByQuestion((prev) => ({
+          ...prev,
+          [`msg-${response.message_id}`]: response.agent!,
         }));
       }
       setSessionId(response.session_id);
@@ -480,6 +491,76 @@ export function AssistantPanel({
                       </div>
                     );
                   })()}
+                  {agentByQuestion[msg.id] && (() => {
+                    const agent = agentByQuestion[msg.id];
+                    const isOpen = expandedAgent.has(msg.id);
+                    return (
+                      <div className="mt-1.5 border-t border-border pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedAgent((prev) => {
+                              const next = new Set(prev);
+                              if (next.has(msg.id)) next.delete(msg.id);
+                              else next.add(msg.id);
+                              return next;
+                            })
+                          }
+                          className="flex items-center gap-1 text-[10px] text-text-muted hover:text-text"
+                        >
+                          {isOpen ? (
+                            <ChevronDown className="h-3 w-3" />
+                          ) : (
+                            <ChevronRight className="h-3 w-3" />
+                          )}
+                          <span>
+                            Agent activity ({agent.tool_call_count} tool
+                            {agent.tool_call_count === 1 ? "" : "s"} · {agent.task_type})
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div className="mt-1.5 space-y-1 rounded-sm border border-border bg-bg-secondary p-2 font-mono text-[10px] text-text-secondary">
+                            <div className="flex flex-wrap justify-between gap-2 text-text-muted">
+                              <span>Run: {agent.run_id}</span>
+                              <span>Stop: {agent.termination_reason}</span>
+                            </div>
+                            {agent.steps.map((step) => (
+                              <div
+                                key={`${agent.run_id}-${step.step_index}`}
+                                className="flex items-start justify-between gap-2 border-t border-border/60 pt-1"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <span
+                                    className={cn(
+                                      "font-medium",
+                                      step.status === "ok"
+                                        ? "text-accent"
+                                        : "text-danger"
+                                    )}
+                                  >
+                                    {step.tool_name}
+                                  </span>
+                                  {step.summary && (
+                                    <div className="truncate text-text-muted">
+                                      {step.summary}
+                                    </div>
+                                  )}
+                                  {step.error_message && (
+                                    <div className="truncate text-danger">
+                                      {step.error_message}
+                                    </div>
+                                  )}
+                                </div>
+                                <span className="shrink-0 text-text-muted">
+                                  {step.duration_ms.toFixed(0)}ms · {step.evidence_count}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
             );
@@ -521,7 +602,7 @@ export function AssistantPanel({
       <div className="shrink-0 border-t border-border bg-surface p-2.5">
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-0.5 rounded-sm border border-border bg-bg p-0.5">
-            {(["semantic", "hybrid", "advanced"] as const).map((mode) => (
+            {(["semantic", "hybrid", "advanced", "agentic"] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"

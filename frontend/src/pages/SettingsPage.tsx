@@ -135,7 +135,7 @@ export function SettingsPage() {
               Default retrieval mode
             </label>
             <div id="pref-retrieval-mode" className="flex flex-wrap gap-1.5">
-              {(["semantic", "hybrid", "advanced"] as const).map((mode) => (
+              {(["semantic", "hybrid", "advanced", "agentic"] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
