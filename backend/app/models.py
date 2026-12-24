@@ -186,3 +186,98 @@ class CitationRecord(Base):
     snippet: Mapped[str] = mapped_column(Text, nullable=False)
 
     message: Mapped[ChatMessage] = relationship(back_populates="citations")
+
+
+class GraphIndexRecord(Base):
+    """Graph indexing status and summary metadata per repository."""
+
+    __tablename__ = "graph_indexes"
+
+    repository_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("repositories.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="pending", index=True
+    )
+    symbols_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    relationships_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    files_analyzed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    external_deps_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    circular_deps_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    supported_languages_json: Mapped[str] = mapped_column(
+        Text, nullable=False, default="{}"
+    )
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    indexed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, default=utcnow, onupdate=utcnow
+    )
+
+
+class CodeSymbolRecord(Base):
+    """Persisted static-analysis symbol table entry scoped to a repository."""
+
+    __tablename__ = "code_symbols"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    repository_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("repositories.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    file_path: Mapped[str] = mapped_column(String(1024), nullable=False)
+    symbol_name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    qualified_name: Mapped[str] = mapped_column(String(512), nullable=False)
+    symbol_type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    language: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    start_line: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_line: Mapped[int] = mapped_column(Integer, nullable=False)
+    parent_symbol: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    signature: Mapped[str | None] = mapped_column(Text, nullable=True)
+    decorators_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    bases_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    is_exported: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
+    __table_args__ = (
+        Index(
+            "ix_code_symbols_repo_file",
+            "repository_id",
+            "file_path",
+            mysql_length={"file_path": 255},
+        ),
+        Index(
+            "ix_code_symbols_repo_qname",
+            "repository_id",
+            "qualified_name",
+            mysql_length={"qualified_name": 255},
+        ),
+    )
+
+
+class CodeRelationshipRecord(Base):
+    """Persisted directed code relationship edge scoped to a repository."""
+
+    __tablename__ = "code_relationships"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    repository_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("repositories.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    source_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    target_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    target_name: Mapped[str] = mapped_column(String(512), nullable=False)
+    relationship_type: Mapped[str] = mapped_column(
+        String(32), nullable=False, index=True
+    )
+    resolution_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="resolved"
+    )
+    source_file: Mapped[str] = mapped_column(String(1024), nullable=False)
+    source_line: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    is_external: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
