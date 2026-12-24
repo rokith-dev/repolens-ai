@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 5 — Qdrant Vector Database & Semantic Search complete (`ingestion`, `parsers`, `chunking`, `embeddings`, and `retrieval` implemented). LLM generation, backend API, and frontend UI are planned for subsequent phases.
+> **Project Status:** Phase 6 — Basic RAG Pipeline & Groq LLM Integration complete (`ingestion`, `parsers`, `chunking`, `embeddings`, `retrieval`, `generation`, and `cli.py` implemented). FastAPI backend, React frontend, and advanced RAG techniques are planned for subsequent phases.
 
 ---
 
@@ -130,10 +130,10 @@ Qdrant exposes REST on `http://127.0.0.1:6333` and gRPC on `127.0.0.1:6334` (bou
 
 ### 6. Run Tests
 
-Unit tests (mocked model and mocked Qdrant client, fast):
+Unit tests (mocked model, Qdrant client, and Groq client — fast):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests -m "not smoke and not integration" -v
+.\.venv\Scripts\python.exe -m pytest tests -m "not smoke and not integration and not e2e" -v
 ```
 
 Real-model smoke test (downloads and runs `all-MiniLM-L6-v2` on CPU, ~90 MB):
@@ -148,25 +148,36 @@ Qdrant integration test (requires Docker Qdrant running on `127.0.0.1:6333`):
 .\.venv\Scripts\python.exe -m pytest tests/test_qdrant_integration.py -m integration -v
 ```
 
-### Semantic Search Usage (Phase 5)
+End-to-end RAG + Groq test (requires Docker Qdrant and `GROQ_API_KEY` in `.env`):
 
-```python
-from rag_engine.chunking import CodeChunker
-from rag_engine.retrieval import QdrantConfig, QdrantVectorStore
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_rag_e2e.py -m e2e -v
+```
 
-chunker = CodeChunker()
-chunks = chunker.chunk_source("def add(a, b):\n    return a + b\n", file_path="math_utils.py")
+### CLI Demonstration (Phase 6 — Windows PowerShell)
 
-store = QdrantVectorStore(
-    QdrantConfig(url="http://127.0.0.1:6333", collection_name="repolens_code_chunks")
-)
-store.index_chunks(repository_id="demo-repo", chunks=chunks)
-results = store.search(
-    repository_id="demo-repo",
-    query="function that adds two numbers",
-    top_k=3,
-    language="python",
-)
+1. Index a local ZIP repository:
+
+```powershell
+.\.venv\Scripts\python.exe cli.py index --repo-id demo-repo --zip .\path\to\repository.zip
+```
+
+2. Or index a public GitHub repository:
+
+```powershell
+.\.venv\Scripts\python.exe cli.py index --repo-id demo-repo --github https://github.com/owner/repo
+```
+
+3. Ask a question about the indexed repository:
+
+```powershell
+.\.venv\Scripts\python.exe cli.py ask --repo-id demo-repo --question "How does authentication work?" --top-k 5 --threshold 0.25
+```
+
+4. Optional filters (`--language`, `--file-path`, `--model`):
+
+```powershell
+.\.venv\Scripts\python.exe cli.py ask --repo-id demo-repo --question "Explain the main entry point" --language python --model openai/gpt-oss-120b
 ```
 
 ---
@@ -178,7 +189,8 @@ results = store.search(
 - [x] **Phase 3:** Code Parsing & Code-Aware Chunking (`rag_engine/parsers/`, `rag_engine/chunking/`)
 - [x] **Phase 4:** Embedding Generation (`rag_engine/embeddings/`, `all-MiniLM-L6-v2`, 384-dim, CPU lazy loading)
 - [x] **Phase 5:** Qdrant Vector Database & Semantic Search (`rag_engine/retrieval/`, `docker-compose.yml`)
-- [ ] **Phase 6:** Grounded LLM Generation, Backend API & Frontend UI
+- [x] **Phase 6:** Basic RAG Pipeline, Source Citations & Groq LLM Integration (`rag_engine/generation/`, `cli.py`)
+- [ ] **Phase 7:** Backend API (FastAPI), Frontend UI & Advanced RAG
 
 ---
 

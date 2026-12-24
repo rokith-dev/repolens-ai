@@ -3,3 +3,7 @@ sentence-transformers>=3.0.0,<6.0.0
 
 # Vector Database Client (Phase 5 - aligned with Qdrant server v1.13.4)
 qdrant-client==1.13.3
+
+# LLM Integration & Env Loading (Phase 6)
+groq>=0.15.0,<2.0.0
+python-dotenv>=1.0.0,<2.0.0
