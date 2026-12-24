@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 4 — Embedding Generation complete (`ingestion`, `parsers`, `chunking`, and `embeddings` implemented). Vector database, LLM generation, backend API, and frontend UI are planned for subsequent phases.
+> **Project Status:** Phase 5 — Qdrant Vector Database & Semantic Search complete (`ingestion`, `parsers`, `chunking`, `embeddings`, and `retrieval` implemented). LLM generation, backend API, and frontend UI are planned for subsequent phases.
 
 ---
 
@@ -120,12 +120,20 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 5. Run Tests
-
-Unit tests (mocked model inference, fast):
+### 5. Start Qdrant Vector Database (Docker)
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests -m "not smoke" -v
+docker compose up -d
+```
+
+Qdrant exposes REST on `http://127.0.0.1:6333` and gRPC on `127.0.0.1:6334` (bound to localhost only) with persistent storage in the `repolens_qdrant_storage` Docker named volume.
+
+### 6. Run Tests
+
+Unit tests (mocked model and mocked Qdrant client, fast):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -m "not smoke and not integration" -v
 ```
 
 Real-model smoke test (downloads and runs `all-MiniLM-L6-v2` on CPU, ~90 MB):
@@ -134,21 +142,31 @@ Real-model smoke test (downloads and runs `all-MiniLM-L6-v2` on CPU, ~90 MB):
 .\.venv\Scripts\python.exe -m pytest tests/test_embedding_smoke.py -m smoke -v
 ```
 
-### Embedding Generation Usage (Phase 4)
+Qdrant integration test (requires Docker Qdrant running on `127.0.0.1:6333`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_qdrant_integration.py -m integration -v
+```
+
+### Semantic Search Usage (Phase 5)
 
 ```python
 from rag_engine.chunking import CodeChunker
-from rag_engine.embeddings import EmbeddingConfig, EmbeddingService, cosine_similarity
+from rag_engine.retrieval import QdrantConfig, QdrantVectorStore
 
 chunker = CodeChunker()
 chunks = chunker.chunk_source("def add(a, b):\n    return a + b\n", file_path="math_utils.py")
 
-service = EmbeddingService(
-    EmbeddingConfig(model_name="all-MiniLM-L6-v2", batch_size=32, device="cpu")
+store = QdrantVectorStore(
+    QdrantConfig(url="http://127.0.0.1:6333", collection_name="repolens_code_chunks")
 )
-embedded_chunks = service.embed_chunks(chunks)  # lazy-loads model on CPU
-query_vec = service.embed_text("function that adds two numbers")
-score = cosine_similarity(query_vec, embedded_chunks[0].embedding)
+store.index_chunks(repository_id="demo-repo", chunks=chunks)
+results = store.search(
+    repository_id="demo-repo",
+    query="function that adds two numbers",
+    top_k=3,
+    language="python",
+)
 ```
 
 ---
@@ -159,7 +177,7 @@ score = cosine_similarity(query_vec, embedded_chunks[0].embedding)
 - [x] **Phase 2:** Repository Ingestion (`rag_engine/ingestion/`)
 - [x] **Phase 3:** Code Parsing & Code-Aware Chunking (`rag_engine/parsers/`, `rag_engine/chunking/`)
 - [x] **Phase 4:** Embedding Generation (`rag_engine/embeddings/`, `all-MiniLM-L6-v2`, 384-dim, CPU lazy loading)
-- [ ] **Phase 5:** Vector Database & Hybrid Retrieval
+- [x] **Phase 5:** Qdrant Vector Database & Semantic Search (`rag_engine/retrieval/`, `docker-compose.yml`)
 - [ ] **Phase 6:** Grounded LLM Generation, Backend API & Frontend UI
 
 ---
