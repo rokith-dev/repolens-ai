@@ -51,6 +51,17 @@ class BackendSettings:
 
     default_top_k: int = 5
     similarity_threshold: float = 0.25
+    retrieval_mode: str = "hybrid"
+    dense_candidate_limit: int = 20
+    bm25_candidate_limit: int = 20
+    fused_candidate_limit: int = 30
+    rrf_k: int = 60
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidate_limit: int = 20
+    rerank_batch_size: int = 16
+    enable_query_rewriting: bool = False
+    final_context_limit: int = 8
+    context_token_budget: int = 3500
 
     @property
     def max_upload_size_bytes(self) -> int:
@@ -135,4 +146,20 @@ class BackendSettings:
             snapshots_dir=snapshots_dir,
             default_top_k=int(os.getenv("TOP_K_RETRIEVAL", "5")),
             similarity_threshold=float(os.getenv("SIMILARITY_THRESHOLD", "0.25")),
+            retrieval_mode=os.getenv("RETRIEVAL_MODE", "hybrid").strip().lower(),
+            dense_candidate_limit=int(os.getenv("DENSE_CANDIDATE_LIMIT", "20")),
+            bm25_candidate_limit=int(os.getenv("BM25_CANDIDATE_LIMIT", "20")),
+            fused_candidate_limit=int(os.getenv("FUSED_CANDIDATE_LIMIT", "30")),
+            rrf_k=int(os.getenv("RRF_K", "60")),
+            reranker_model=os.getenv(
+                "RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"
+            ).strip(),
+            rerank_candidate_limit=int(os.getenv("RERANK_CANDIDATE_LIMIT", "20")),
+            rerank_batch_size=int(os.getenv("RERANK_BATCH_SIZE", "16")),
+            enable_query_rewriting=os.getenv("ENABLE_QUERY_REWRITING", "false")
+            .strip()
+            .lower()
+            in ("1", "true", "yes"),
+            final_context_limit=int(os.getenv("FINAL_CONTEXT_LIMIT", "8")),
+            context_token_budget=int(os.getenv("CONTEXT_TOKEN_BUDGET", "3500")),
         )

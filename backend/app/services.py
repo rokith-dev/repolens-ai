@@ -310,6 +310,11 @@ def delete_repository_with_cleanup(
         )
         logger.warning("Failed to delete Qdrant vectors for repo %s", repo_id)
 
+    try:
+        pipeline.invalidate_repository_index(repo_id)
+    except Exception:
+        pass
+
     if snapshots_dir is not None:
         try:
             _safe_rmtree(snapshots_dir / repo_id)

@@ -15,6 +15,7 @@ from backend.app.schemas import (
     ChatRequest,
     ChatResponse,
     CitationResponse,
+    RetrievalMetadataResponse,
 )
 from backend.app.services import get_or_create_chat_session, persist_chat_exchange
 from rag_engine.generation import GroqServiceError, RAGPipeline
@@ -64,6 +65,7 @@ def ask_repository_question(
             similarity_threshold=payload.similarity_threshold,
             language=payload.language,
             file_path=payload.file_path,
+            retrieval_mode=payload.retrieval_mode,  # type: ignore[arg-type]
         )
     except (GroqServiceError, VectorStoreError) as exc:
         db.rollback()
@@ -96,9 +98,32 @@ def ask_repository_question(
             language=c.language,
             score=c.score,
             snippet=c.snippet,
+            dense_score=getattr(c, "dense_score", None),
+            bm25_score=getattr(c, "bm25_score", None),
+            rrf_score=getattr(c, "rrf_score", None),
+            rerank_score=getattr(c, "rerank_score", None),
         )
         for c in rag_response.citations
     ]
+    raw_retrieval = getattr(rag_response, "retrieval", None)
+    retrieval_meta = (
+        RetrievalMetadataResponse(
+            retrieval_mode=raw_retrieval.retrieval_mode,
+            dense_candidates=raw_retrieval.dense_candidates,
+            bm25_candidates=raw_retrieval.bm25_candidates,
+            fused_candidates=raw_retrieval.fused_candidates,
+            reranked_candidates=raw_retrieval.reranked_candidates,
+            final_context_count=raw_retrieval.final_context_count,
+            used_reranker=raw_retrieval.used_reranker,
+            is_overview=raw_retrieval.is_overview,
+            rewritten_queries=raw_retrieval.rewritten_queries,
+            retrieval_latency_ms=raw_retrieval.retrieval_latency_ms,
+            reranking_latency_ms=raw_retrieval.reranking_latency_ms,
+            generation_latency_ms=raw_retrieval.generation_latency_ms,
+        )
+        if raw_retrieval is not None
+        else None
+    )
     return ChatResponse(
         message_id=saved.id,
         session_id=session.id,
@@ -112,6 +137,7 @@ def ask_repository_question(
         model_name=saved.model_name,
         response_time_seconds=saved.response_time_seconds,
         created_at=saved.created_at,
+        retrieval=retrieval_meta,
     )
 
 

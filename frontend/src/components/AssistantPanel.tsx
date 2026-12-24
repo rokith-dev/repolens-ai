@@ -4,6 +4,8 @@ import remarkGfm from "remark-gfm";
 import {
   AlertCircle,
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
   History,
   Loader2,
@@ -16,7 +18,12 @@ import { usePreferences } from "../hooks/usePreferences";
 import { extractApiError } from "../lib/api";
 import { buildCitationLookup, linkifyCitations } from "../lib/citations";
 import { cn, formatDuration, formatRelativeTime } from "../lib/utils";
-import type { ChatHistoryItem, CitationResponse } from "../types/api";
+import type {
+  ChatHistoryItem,
+  CitationResponse,
+  RetrievalMetadataResponse,
+  RetrievalMode,
+} from "../types/api";
 import { CitationChip } from "./CitationChip";
 
 interface AssistantPanelProps {
@@ -119,6 +126,13 @@ export function AssistantPanel({
   const [showSessions, setShowSessions] = useState(false);
   const [question, setQuestion] = useState("");
   const [scopeToFile, setScopeToFile] = useState(false);
+  const [retrievalMode, setRetrievalMode] = useState<RetrievalMode>(
+    preferences.retrievalMode
+  );
+  const [retrievalByQuestion, setRetrievalByQuestion] = useState<
+    Record<string, RetrievalMetadataResponse>
+  >({});
+  const [expandedDetails, setExpandedDetails] = useState<Set<string>>(new Set());
   const [lastError, setLastError] = useState<string | null>(null);
   const [lastFailedQuestion, setLastFailedQuestion] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -183,8 +197,15 @@ export function AssistantPanel({
           top_k: preferences.topK,
           similarity_threshold: preferences.similarityThreshold,
           file_path: scopeToFile && selectedFile ? selectedFile : undefined,
+          retrieval_mode: retrievalMode,
         },
       });
+      if (response.retrieval) {
+        setRetrievalByQuestion((prev) => ({
+          ...prev,
+          [`msg-${response.message_id}`]: response.retrieval!,
+        }));
+      }
       setSessionId(response.session_id);
       setQuestion("");
       setShowSessions(false);
@@ -411,6 +432,46 @@ export function AssistantPanel({
                       <span>Copy</span>
                     </button>
                   </div>
+
+                  {retrievalByQuestion[msg.id] && (() => {
+                    const meta = retrievalByQuestion[msg.id];
+                    const isOpen = expandedDetails.has(msg.id);
+                    return (
+                      <div className="mt-1.5 border-t border-border pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedDetails((prev) => {
+                              const next = new Set(prev);
+                              if (next.has(msg.id)) next.delete(msg.id);
+                              else next.add(msg.id);
+                              return next;
+                            })
+                          }
+                          className="flex items-center gap-1 text-[10px] text-text-muted hover:text-text"
+                        >
+                          {isOpen ? (
+                            <ChevronDown className="h-3 w-3" />
+                          ) : (
+                            <ChevronRight className="h-3 w-3" />
+                          )}
+                          <span>Retrieval details ({meta.retrieval_mode})</span>
+                        </button>
+                        {isOpen && (
+                          <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 rounded-sm border border-border bg-bg-secondary p-2 font-mono text-[10px] text-text-secondary">
+                            <span>Dense: {meta.dense_candidates}</span>
+                            <span>BM25: {meta.bm25_candidates}</span>
+                            <span>Fused: {meta.fused_candidates}</span>
+                            <span>Reranked: {meta.reranked_candidates}</span>
+                            <span>Context: {meta.final_context_count}</span>
+                            <span>Retr: {meta.retrieval_latency_ms.toFixed(0)}ms</span>
+                            <span>Rerank: {meta.reranking_latency_ms.toFixed(0)}ms</span>
+                            <span>Gen: {meta.generation_latency_ms.toFixed(0)}ms</span>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
             );
@@ -450,19 +511,38 @@ export function AssistantPanel({
 
       {/* Composer */}
       <div className="shrink-0 border-t border-border bg-surface p-2.5">
-        {selectedFile && (
-          <label className="mb-1.5 flex cursor-pointer items-center gap-1.5 text-[11px] text-text-muted">
-            <input
-              type="checkbox"
-              checked={scopeToFile}
-              onChange={(e) => setScopeToFile(e.target.checked)}
-              className="accent-emerald-400"
-            />
-            <span className="truncate font-mono">
-              Scope to {selectedFile.split("/").pop()}
-            </span>
-          </label>
-        )}
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-0.5 rounded-sm border border-border bg-bg p-0.5">
+            {(["semantic", "hybrid", "advanced"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setRetrievalMode(mode)}
+                className={cn(
+                  "rounded-sm px-1.5 py-0.5 text-[10px] capitalize transition-colors",
+                  retrievalMode === mode
+                    ? "bg-accent-muted font-medium text-accent"
+                    : "text-text-muted hover:text-text"
+                )}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+          {selectedFile && (
+            <label className="flex min-w-0 cursor-pointer items-center gap-1 text-[10.5px] text-text-muted">
+              <input
+                type="checkbox"
+                checked={scopeToFile}
+                onChange={(e) => setScopeToFile(e.target.checked)}
+                className="accent-emerald-400"
+              />
+              <span className="truncate font-mono">
+                {selectedFile.split("/").pop()}
+              </span>
+            </label>
+          )}
+        </div>
 
         <div className="flex items-end gap-1.5 rounded-sm border border-border bg-bg p-1.5 focus-within:border-accent">
           <textarea

@@ -1,8 +1,11 @@
+import type { RetrievalMode } from "../types/api";
+
 export type ThemeMode = "dark" | "light";
 
 export interface AppPreferences {
   topK: number;
   similarityThreshold: number;
+  retrievalMode: RetrievalMode;
   showExplorerByDefault: boolean;
   showAssistantByDefault: boolean;
 }
@@ -13,6 +16,7 @@ const THEME_KEY = "repolens_theme_v1";
 export const DEFAULT_PREFERENCES: AppPreferences = {
   topK: 5,
   similarityThreshold: 0.25,
+  retrievalMode: "hybrid",
   showExplorerByDefault: true,
   showAssistantByDefault: true,
 };
@@ -48,6 +52,12 @@ export function loadPreferences(): AppPreferences {
         parsed.similarityThreshold <= 1
           ? parsed.similarityThreshold
           : 0.25,
+      retrievalMode:
+        parsed.retrievalMode === "semantic" ||
+        parsed.retrievalMode === "hybrid" ||
+        parsed.retrievalMode === "advanced"
+          ? parsed.retrievalMode
+          : "hybrid",
       showExplorerByDefault:
         typeof parsed.showExplorerByDefault === "boolean"
           ? parsed.showExplorerByDefault

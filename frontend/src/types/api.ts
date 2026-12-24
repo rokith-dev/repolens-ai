@@ -102,6 +102,8 @@ export interface ActivityJobListResponse {
   offset: number;
 }
 
+export type RetrievalMode = "semantic" | "hybrid" | "advanced";
+
 export interface CitationResponse {
   citation_id: string;
   file_path: string;
@@ -111,6 +113,25 @@ export interface CitationResponse {
   language: string;
   score: number;
   snippet: string;
+  dense_score?: number | null;
+  bm25_score?: number | null;
+  rrf_score?: number | null;
+  rerank_score?: number | null;
+}
+
+export interface RetrievalMetadataResponse {
+  retrieval_mode: RetrievalMode | string;
+  dense_candidates: number;
+  bm25_candidates: number;
+  fused_candidates: number;
+  reranked_candidates: number;
+  final_context_count: number;
+  used_reranker: boolean;
+  is_overview: boolean;
+  rewritten_queries?: string[] | null;
+  retrieval_latency_ms: number;
+  reranking_latency_ms: number;
+  generation_latency_ms: number;
 }
 
 export interface ChatRequest {
@@ -121,6 +142,7 @@ export interface ChatRequest {
   similarity_threshold?: number;
   language?: string | null;
   file_path?: string | null;
+  retrieval_mode?: RetrievalMode;
 }
 
 export interface ChatResponse {
@@ -136,6 +158,7 @@ export interface ChatResponse {
   model_name: string;
   response_time_seconds: number;
   created_at: string;
+  retrieval?: RetrievalMetadataResponse | null;
 }
 
 export interface ChatHistoryItem {

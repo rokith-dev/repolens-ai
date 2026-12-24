@@ -127,6 +127,32 @@ export function SettingsPage() {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="pref-retrieval-mode"
+              className="mb-1.5 block text-[12px] text-text-secondary"
+            >
+              Default retrieval mode
+            </label>
+            <div id="pref-retrieval-mode" className="flex flex-wrap gap-1.5">
+              {(["semantic", "hybrid", "advanced"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => updatePreferences({ retrievalMode: mode })}
+                  className={cn(
+                    "rounded-sm border px-2.5 py-1 text-[12px] capitalize transition-colors",
+                    preferences.retrievalMode === mode
+                      ? "border-accent bg-accent-muted font-medium text-accent"
+                      : "border-border bg-bg-secondary text-text-secondary hover:text-text"
+                  )}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div>
             <label
               htmlFor="pref-top-k"

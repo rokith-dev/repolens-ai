@@ -122,6 +122,25 @@ class CitationResponse(BaseModel):
     language: str
     score: float
     snippet: str
+    dense_score: float | None = None
+    bm25_score: float | None = None
+    rrf_score: float | None = None
+    rerank_score: float | None = None
+
+
+class RetrievalMetadataResponse(BaseModel):
+    retrieval_mode: str = "semantic"
+    dense_candidates: int = 0
+    bm25_candidates: int = 0
+    fused_candidates: int = 0
+    reranked_candidates: int = 0
+    final_context_count: int = 0
+    used_reranker: bool = False
+    is_overview: bool = False
+    rewritten_queries: list[str] | None = None
+    retrieval_latency_ms: float = 0.0
+    reranking_latency_ms: float = 0.0
+    generation_latency_ms: float = 0.0
 
 
 class ChatRequest(BaseModel):
@@ -132,6 +151,10 @@ class ChatRequest(BaseModel):
     similarity_threshold: float = Field(default=0.25, ge=-1.0, le=1.0)
     language: str | None = Field(default=None, max_length=64)
     file_path: str | None = Field(default=None, max_length=1024)
+    retrieval_mode: str | None = Field(
+        default=None,
+        description="One of: semantic, hybrid, advanced.",
+    )
 
 
 class ChatResponse(BaseModel):
@@ -147,6 +170,7 @@ class ChatResponse(BaseModel):
     model_name: str
     response_time_seconds: float
     created_at: datetime
+    retrieval: RetrievalMetadataResponse | None = None
 
 
 class ChatHistoryItem(BaseModel):
