@@ -75,13 +75,26 @@ class BackendSettings:
         if target_env.exists():
             load_dotenv(dotenv_path=target_env, override=False)
 
+        app_env = os.getenv("APP_ENV", "development").strip()
         raw_origins = os.getenv(
             "CORS_ORIGINS",
             "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173",
         )
-        origins = tuple(
-            origin.strip() for origin in raw_origins.split(",") if origin.strip()
-        ) or ("http://localhost:5173",)
+        parsed_origins = [
+            origin.strip().rstrip("/")
+            for origin in raw_origins.split(",")
+            if origin.strip() and origin.strip() != "*"
+        ]
+        # In local development, ensure Vite dev server origins are always allowed
+        # even if an existing .env only lists legacy port 3000 origins.
+        if app_env.lower() == "development":
+            for local_origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+                if local_origin not in parsed_origins:
+                    parsed_origins.append(local_origin)
+        origins = tuple(parsed_origins) or (
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        )
 
         raw_upload_dir = os.getenv("UPLOAD_DIR", "./data/uploads").strip()
         upload_dir = Path(raw_upload_dir)
@@ -96,7 +109,7 @@ class BackendSettings:
 
         return cls(
             app_name=os.getenv("APP_NAME", "RepoLens AI").strip(),
-            app_env=os.getenv("APP_ENV", "development").strip(),
+            app_env=app_env,
             app_host=os.getenv("APP_HOST", "127.0.0.1").strip(),
             app_port=int(os.getenv("APP_PORT", "8000")),
             cors_origins=origins,

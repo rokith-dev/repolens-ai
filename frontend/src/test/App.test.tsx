@@ -29,7 +29,12 @@ function renderWithProviders(ui: React.ReactElement, initialRoute = "/") {
     <QueryClientProvider client={qc}>
       <ThemeProvider>
         <PreferencesProvider>
-          <MemoryRouter initialEntries={[initialRoute]}>{ui}</MemoryRouter>
+          <MemoryRouter
+            initialEntries={[initialRoute]}
+            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+          >
+            {ui}
+          </MemoryRouter>
         </PreferencesProvider>
       </ThemeProvider>
     </QueryClientProvider>
