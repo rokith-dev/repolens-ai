@@ -22,3 +22,6 @@ rank-bm25>=0.2.2,<1.0.0
 
 # Code Intelligence & Graph Analysis (Phase 10)
 networkx>=3.3,<4.0
+
+# Bounded Agentic RAG Orchestration (Phase 11)
+langgraph>=0.2.0,<2.0.0
