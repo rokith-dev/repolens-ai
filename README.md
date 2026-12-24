@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 7 — FastAPI Backend & MySQL Integration complete (`rag_engine`, `cli.py`, and `backend/app/` implemented with Alembic migrations). React frontend and advanced RAG techniques are planned for subsequent phases.
+> **Project Status:** Phase 8 — Professional Frontend complete (`rag_engine/`, `cli.py`, `backend/app/`, and `frontend/` implemented). Advanced RAG techniques (hybrid search, reranking, agentic RAG) are planned for subsequent phases.
 
 ---
 
@@ -200,6 +200,39 @@ Open interactive API documentation:
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - Health Check: `http://127.0.0.1:8000/health`
 
+### 8. Start the RepoLens Frontend (Phase 8 — Windows CMD)
+
+```bat
+cd frontend
+copy .env.example .env
+npm install
+npm run dev
+```
+
+Frontend & Backend URLs:
+- Frontend UI: `http://127.0.0.1:5173`
+- Backend API: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Health Check: `http://127.0.0.1:8000/health`
+
+Frontend checks & production build:
+
+```bat
+cd frontend
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+#### Frontend Architecture & Features
+- **Stack:** React 18, TypeScript (strict), Vite, Tailwind CSS, Radix UI primitives, React Router, TanStack Query, Axios, Monaco Editor (lazy-loaded), React Resizable Panels, React Markdown, Lucide React, `cmdk`, Vitest & React Testing Library.
+- **Design System:** Original Obsidian dark theme (`#09090B` / `#101012` / `#141416`, emerald `#34D399` accent, Geist + JetBrains Mono) with persisted Light theme toggle.
+- **Pages:** Repositories (compact table + live polling), IDE Workspace (Explorer / Read-only Monaco Viewer / Grounded AI Assistant), Sessions (MySQL-backed chat history), Activity (`GET /jobs` real indexing jobs), and Settings.
+- **Interactive Citations:** Clickable `[C1]` / `【C1】` tags open the file in Monaco, scroll to the cited line range, and highlight referenced lines.
+- **Source File API:** Read-only `GET /repositories/{id}/files/content?path=...` serves validated snapshot files (`data/snapshots/<repo_id>/`) with traversal, symlink, sensitive-file, binary, and size guards. If a snapshot is unavailable (e.g., older repositories indexed before snapshot retention), the viewer displays the citation snippet and notes full source unavailability.
+- **Known Limitations:** No authentication/billing/public deployment yet; no token streaming (uses real backend JSON responses); broad-question retrieval improvements belong to Phase 9.
+
 ---
 
 ## Roadmap
@@ -211,7 +244,8 @@ Open interactive API documentation:
 - [x] **Phase 5:** Qdrant Vector Database & Semantic Search (`rag_engine/retrieval/`, `docker-compose.yml`)
 - [x] **Phase 6:** Basic RAG Pipeline, Source Citations & Groq LLM Integration (`rag_engine/generation/`, `cli.py`)
 - [x] **Phase 7:** FastAPI Backend & MySQL Integration (`backend/app/`, Alembic migrations)
-- [ ] **Phase 8:** React Frontend & Advanced RAG
+- [x] **Phase 8:** Professional React + TypeScript Frontend (`frontend/`)
+- [ ] **Phase 9:** Advanced RAG (Hybrid Search, Reranking & Evaluation)
 
 ---
 
