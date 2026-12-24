@@ -240,6 +240,23 @@ def run_indexing_job(
         job.elapsed_seconds = stats.elapsed_seconds
         job.completed_at = utcnow()
         db.commit()
+
+        # Build code intelligence graph non-destructively after successful indexing.
+        if snapshots_dir is not None:
+            try:
+                from backend.app.dependencies import get_code_intelligence_service
+
+                get_code_intelligence_service().build_and_persist_graph(
+                    db,
+                    repository_id=repository_id,
+                    snapshots_dir=snapshots_dir,
+                )
+            except Exception as graph_exc:
+                logger.warning(
+                    "Post-index graph build failed for repo %s: %s",
+                    repository_id,
+                    graph_exc,
+                )
     except (RepositoryIngestionError, VectorStoreError, ValueError) as exc:
         logger.warning("Indexing failed for repo %s: %s", repository_id, exc)
         _mark_indexing_failed(db, repository_id, job_id, _sanitize_error(exc))
@@ -312,6 +329,13 @@ def delete_repository_with_cleanup(
 
     try:
         pipeline.invalidate_repository_index(repo_id)
+    except Exception:
+        pass
+
+    try:
+        from backend.app.dependencies import get_code_intelligence_service
+
+        get_code_intelligence_service().invalidate(repo_id)
     except Exception:
         pass
 

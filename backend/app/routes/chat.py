@@ -6,8 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from backend.app.database import get_db
-from backend.app.dependencies import get_rag_pipeline
+from backend.app.code_intelligence.service import CodeIntelligenceService
+from backend.app.database import get_db, get_session_factory
+from backend.app.dependencies import get_code_intelligence_service, get_rag_pipeline
 from backend.app.models import ChatMessage, Repository
 from backend.app.schemas import (
     ChatHistoryItem,
@@ -29,6 +30,7 @@ def ask_repository_question(
     payload: ChatRequest,
     db: Session = Depends(get_db),
     pipeline: RAGPipeline = Depends(get_rag_pipeline),
+    ci_service: CodeIntelligenceService = Depends(get_code_intelligence_service),
 ) -> ChatResponse:
     """Run grounded RAG Q&A for a repository and persist the exchange in MySQL."""
     repo = db.get(Repository, payload.repository_id)
@@ -57,16 +59,29 @@ def ask_repository_question(
             detail=str(exc),
         ) from exc
 
-    try:
-        rag_response = pipeline.ask(
-            repository_id=repo.id,
-            question=payload.question,
-            top_k=payload.top_k,
-            similarity_threshold=payload.similarity_threshold,
-            language=payload.language,
-            file_path=payload.file_path,
-            retrieval_mode=payload.retrieval_mode,  # type: ignore[arg-type]
+    graph_expander = (
+        (
+            lambda rid, files, syms: ci_service.expand_for_rag(
+                get_session_factory(), rid, files, syms
+            )
         )
+        if payload.use_graph_expansion
+        else None
+    )
+
+    try:
+        ask_kwargs = {
+            "repository_id": repo.id,
+            "question": payload.question,
+            "top_k": payload.top_k,
+            "similarity_threshold": payload.similarity_threshold,
+            "language": payload.language,
+            "file_path": payload.file_path,
+            "retrieval_mode": payload.retrieval_mode,  # type: ignore[arg-type]
+        }
+        if graph_expander is not None:
+            ask_kwargs["graph_expander"] = graph_expander
+        rag_response = pipeline.ask(**ask_kwargs)
     except (GroqServiceError, VectorStoreError) as exc:
         db.rollback()
         raise HTTPException(
@@ -120,6 +135,11 @@ def ask_repository_question(
             retrieval_latency_ms=raw_retrieval.retrieval_latency_ms,
             reranking_latency_ms=raw_retrieval.reranking_latency_ms,
             generation_latency_ms=raw_retrieval.generation_latency_ms,
+            graph_expansion_used=getattr(raw_retrieval, "graph_expansion_used", False),
+            graph_nodes_explored=getattr(raw_retrieval, "graph_nodes_explored", 0),
+            graph_related_symbols=getattr(raw_retrieval, "graph_related_symbols", None),
+            graph_extra_chunks=getattr(raw_retrieval, "graph_extra_chunks", 0),
+            graph_latency_ms=getattr(raw_retrieval, "graph_latency_ms", 0.0),
         )
         if raw_retrieval is not None
         else None

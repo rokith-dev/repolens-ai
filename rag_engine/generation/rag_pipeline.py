@@ -174,7 +174,7 @@ class Citation:
 
 @dataclass(frozen=True)
 class RetrievalMetadata:
-    """Diagnostics for retrieval, fusion, reranking, and latency."""
+    """Diagnostics for retrieval, fusion, reranking, graph expansion, and latency."""
 
     retrieval_mode: str = "semantic"
     dense_candidates: int = 0
@@ -188,6 +188,11 @@ class RetrievalMetadata:
     retrieval_latency_ms: float = 0.0
     reranking_latency_ms: float = 0.0
     generation_latency_ms: float = 0.0
+    graph_expansion_used: bool = False
+    graph_nodes_explored: int = 0
+    graph_related_symbols: list[str] | None = None
+    graph_extra_chunks: int = 0
+    graph_latency_ms: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -323,6 +328,20 @@ def validate_citations(
                 invalid.append(cid)
 
     return valid, invalid
+
+
+_GRAPH_QUERY_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\b(architect|architecture|depend|dependencies|call|calls|caller|callee|impact|affect|inherit|subclass|workflow|flow|communicate|connect|reference|references|cross[- ]file)\b", re.I),
+    re.compile(r"\bwhat (?:might|would) be affected\b", re.I),
+    re.compile(r"\bhow does .* work\b", re.I),
+)
+
+
+def should_expand_graph(question: str, is_overview: bool) -> bool:
+    """Use graph expansion selectively for architectural/dependency/call/impact queries."""
+    if is_overview:
+        return True
+    return any(p.search(question) for p in _GRAPH_QUERY_PATTERNS)
 
 
 def _is_evidence_sufficient(
@@ -519,6 +538,7 @@ class RAGPipeline:
         language: str | None = None,
         file_path: str | None = None,
         retrieval_mode: RetrievalMode | None = None,
+        graph_expander: Callable[[str, list[str], list[str]], list[dict[str, object]]] | None = None,
     ) -> tuple[list[RetrievalCandidate], RetrievalMetadata, bool]:
         """Run retrieval only (reused by both ``ask()`` and benchmark harness)."""
         repo_id = repository_id.strip()
@@ -637,6 +657,68 @@ class RAGPipeline:
             )
             return [], meta, False
 
+        graph_expansion_used = False
+        graph_nodes_explored = 0
+        graph_related_symbols: list[str] = []
+        graph_extra_chunks = 0
+        graph_latency_ms = 0.0
+
+        if (
+            graph_expander is not None
+            and not file_path
+            and should_expand_graph(question, overview)
+            and candidates
+        ):
+            t_g = time.perf_counter()
+            seed_files = list({c.file_path for c in candidates[:6]})
+            seed_syms = list({c.symbol_name for c in candidates[:6] if c.symbol_name})
+            try:
+                related = graph_expander(repo_id, seed_files, seed_syms)
+            except Exception:
+                related = []
+            graph_nodes_explored = len(related)
+            if related:
+                graph_expansion_used = True
+                seen_ids = {c.point_id for c in candidates}
+                existing_docs = self.bm25_retriever.list_documents(repo_id)
+                rel_sym_names = {
+                    str(r.get("symbol_name", ""))
+                    for r in related
+                    if r.get("symbol_name")
+                }
+                graph_related_symbols = sorted(rel_sym_names)[:8]
+                rel_files = {
+                    str(r.get("file_path", "")) for r in related if r.get("file_path")
+                }
+                lang_l = language.strip().lower() if language and language.strip() else None
+                for doc in existing_docs:
+                    if doc.point_id in seen_ids:
+                        continue
+                    if lang_l and doc.language.lower() != lang_l:
+                        continue
+                    if is_sensitive_file_path(doc.file_path) or contains_likely_secret(doc.content):
+                        continue
+                    if doc.symbol_name and doc.symbol_name in rel_sym_names and doc.file_path in rel_files:
+                        seen_ids.add(doc.point_id)
+                        candidates.append(
+                            RetrievalCandidate(
+                                point_id=doc.point_id,
+                                repository_id=doc.repository_id,
+                                file_path=doc.file_path,
+                                language=doc.language,
+                                symbol_name=doc.symbol_name,
+                                chunk_type=doc.chunk_type,
+                                content=doc.content,
+                                start_line=doc.start_line,
+                                end_line=doc.end_line,
+                                model_name=doc.model_name,
+                            )
+                        )
+                        graph_extra_chunks += 1
+                        if graph_extra_chunks >= 4:
+                            break
+            graph_latency_ms = (time.perf_counter() - t_g) * 1000.0
+
         if mode == "advanced" and not overview and candidates:
             t_rr = time.perf_counter()
             reranked, used_reranker = self._get_reranker().rerank(question, candidates)
@@ -648,7 +730,7 @@ class RAGPipeline:
             candidates,
             max_chunks=min(effective_top_k, self.config.max_context_chunks),
             token_budget=self.config.context_token_budget,
-            prefer_diversity=overview,
+            prefer_diversity=overview or graph_extra_chunks > 0,
             max_per_file=2 if overview else 3,
         )
 
@@ -664,6 +746,11 @@ class RAGPipeline:
             rewritten_queries=rewritten_queries if len(rewritten_queries) > 1 else None,
             retrieval_latency_ms=round(retrieval_ms, 2),
             reranking_latency_ms=round(reranking_ms, 2),
+            graph_expansion_used=graph_expansion_used,
+            graph_nodes_explored=graph_nodes_explored,
+            graph_related_symbols=graph_related_symbols or None,
+            graph_extra_chunks=graph_extra_chunks,
+            graph_latency_ms=round(graph_latency_ms, 2),
         )
         return final_candidates, meta, len(final_candidates) > 0
 
@@ -677,6 +764,7 @@ class RAGPipeline:
         language: str | None = None,
         file_path: str | None = None,
         retrieval_mode: RetrievalMode | None = None,
+        graph_expander: Callable[[str, list[str], list[str]], list[dict[str, object]]] | None = None,
     ) -> RAGResponse:
         if not isinstance(repository_id, str) or not repository_id.strip():
             raise ValueError("repository_id must be a non-empty string.")
@@ -694,6 +782,7 @@ class RAGPipeline:
             language=language,
             file_path=file_path,
             retrieval_mode=retrieval_mode,
+            graph_expander=graph_expander,
         )
 
         if not sufficient or not final_candidates:

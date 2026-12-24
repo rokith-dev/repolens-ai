@@ -141,6 +141,11 @@ class RetrievalMetadataResponse(BaseModel):
     retrieval_latency_ms: float = 0.0
     reranking_latency_ms: float = 0.0
     generation_latency_ms: float = 0.0
+    graph_expansion_used: bool = False
+    graph_nodes_explored: int = 0
+    graph_related_symbols: list[str] | None = None
+    graph_extra_chunks: int = 0
+    graph_latency_ms: float = 0.0
 
 
 class ChatRequest(BaseModel):
@@ -155,6 +160,7 @@ class ChatRequest(BaseModel):
         default=None,
         description="One of: semantic, hybrid, advanced.",
     )
+    use_graph_expansion: bool = Field(default=False)
 
 
 class ChatResponse(BaseModel):

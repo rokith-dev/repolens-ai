@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from backend.app.code_intelligence.service import CodeIntelligenceService
 from backend.app.config import BackendSettings
 from rag_engine.chunking import CodeChunker
 from rag_engine.embeddings import EmbeddingConfig, EmbeddingService
@@ -51,6 +52,12 @@ def get_vector_store() -> QdrantVectorStore:
         ),
         embedding_service=get_embedding_service(),
     )
+
+
+@lru_cache(maxsize=1)
+def get_code_intelligence_service() -> CodeIntelligenceService:
+    """Return a shared CodeIntelligenceService with bounded LRU graph cache."""
+    return CodeIntelligenceService()
 
 
 @lru_cache(maxsize=1)
