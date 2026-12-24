@@ -20,7 +20,12 @@ class BackendSettings:
     app_env: str = "development"
     app_host: str = "127.0.0.1"
     app_port: int = 8000
-    cors_origins: tuple[str, ...] = ("http://localhost:3000", "http://127.0.0.1:3000")
+    cors_origins: tuple[str, ...] = (
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    )
 
     mysql_host: str = "localhost"
     mysql_port: int = 3306
@@ -40,7 +45,9 @@ class BackendSettings:
 
     groq_model: str = "openai/gpt-oss-120b"
     max_upload_size_mb: int = 200
+    max_source_file_size_bytes: int = 512 * 1024
     upload_dir: Path = PROJECT_ROOT / "data" / "uploads"
+    snapshots_dir: Path = PROJECT_ROOT / "data" / "snapshots"
 
     default_top_k: int = 5
     similarity_threshold: float = 0.25
@@ -69,16 +76,23 @@ class BackendSettings:
             load_dotenv(dotenv_path=target_env, override=False)
 
         raw_origins = os.getenv(
-            "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+            "CORS_ORIGINS",
+            "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173",
         )
         origins = tuple(
             origin.strip() for origin in raw_origins.split(",") if origin.strip()
-        ) or ("http://localhost:3000",)
+        ) or ("http://localhost:5173",)
 
         raw_upload_dir = os.getenv("UPLOAD_DIR", "./data/uploads").strip()
         upload_dir = Path(raw_upload_dir)
         if not upload_dir.is_absolute():
             upload_dir = (PROJECT_ROOT / upload_dir).resolve()
+
+        raw_data_dir = os.getenv("DATA_DIR", "./data").strip()
+        data_dir = Path(raw_data_dir)
+        if not data_dir.is_absolute():
+            data_dir = (PROJECT_ROOT / data_dir).resolve()
+        snapshots_dir = (data_dir / "snapshots").resolve()
 
         return cls(
             app_name=os.getenv("APP_NAME", "RepoLens AI").strip(),
@@ -103,7 +117,9 @@ class BackendSettings:
             embedding_device=os.getenv("EMBEDDING_DEVICE", "cpu").strip(),
             groq_model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip(),
             max_upload_size_mb=int(os.getenv("MAX_REPO_SIZE_MB", "200")),
+            max_source_file_size_bytes=int(os.getenv("MAX_FILE_SIZE_KB", "512")) * 1024,
             upload_dir=upload_dir,
+            snapshots_dir=snapshots_dir,
             default_top_k=int(os.getenv("TOP_K_RETRIEVAL", "5")),
             similarity_threshold=float(os.getenv("SIMILARITY_THRESHOLD", "0.25")),
         )

@@ -74,6 +74,38 @@ class RepositoryFilesResponse(BaseModel):
     files: list[str]
 
 
+class RepositoryFileContentResponse(BaseModel):
+    repository_id: str
+    file_path: str
+    language: str
+    content: str
+    size_bytes: int
+    line_count: int
+
+
+class ActivityJobItem(BaseModel):
+    id: int
+    repository_id: str
+    repository_name: str
+    source_type: str
+    status: str
+    files_loaded: int
+    chunks_created: int
+    chunks_indexed: int
+    elapsed_seconds: float | None = None
+    error_message: str | None = None
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
+    created_at: datetime
+
+
+class ActivityJobListResponse(BaseModel):
+    items: list[ActivityJobItem]
+    total: int
+    limit: int
+    offset: int
+
+
 class DeleteRepositoryResponse(BaseModel):
     repository_id: str
     deleted_from_mysql: bool

@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.app.dependencies import get_settings
-from backend.app.routes import chat, health, repositories
+from backend.app.routes import activity, chat, health, repositories
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +48,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(repositories.router)
+    app.include_router(activity.router)
     app.include_router(chat.router)
     return app
 

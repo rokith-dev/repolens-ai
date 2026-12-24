@@ -27,6 +27,7 @@ from backend.app.schemas import (
     DeleteRepositoryResponse,
     GitHubRepositoryRequest,
     IndexingJobResponse,
+    RepositoryFileContentResponse,
     RepositoryFilesResponse,
     RepositoryListResponse,
     RepositoryResponse,
@@ -38,6 +39,7 @@ from backend.app.services import (
     find_repository_by_source,
     list_repositories,
     parse_file_paths,
+    read_repository_source_file,
     run_indexing_job,
 )
 from rag_engine.generation import RAGPipeline
@@ -57,6 +59,7 @@ def index_github_repository(
     payload: GitHubRepositoryRequest,
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
+    settings: BackendSettings = Depends(get_settings),
     pipeline: RAGPipeline = Depends(get_rag_pipeline),
 ) -> RepositoryResponse:
     """Validate a public GitHub URL and queue background indexing."""
@@ -97,6 +100,7 @@ def index_github_repository(
         job_id=job.id,
         source_type="github",
         source=normalized_url,
+        snapshots_dir=settings.snapshots_dir,
     )
     return RepositoryResponse.model_validate(repo)
 
@@ -180,6 +184,7 @@ async def upload_zip_repository(
         source_type="zip",
         source=str(temp_zip_path),
         cleanup_path=temp_zip_path,
+        snapshots_dir=settings.snapshots_dir,
     )
     return RepositoryResponse.model_validate(repo)
 
@@ -271,10 +276,64 @@ def get_repository_files(
     )
 
 
+@router.get(
+    "/{repository_id}/files/content",
+    response_model=RepositoryFileContentResponse,
+)
+def get_repository_file_content(
+    repository_id: str,
+    path: str = Query(..., min_length=1, max_length=1024),
+    db: Session = Depends(get_db),
+    settings: BackendSettings = Depends(get_settings),
+) -> RepositoryFileContentResponse:
+    """Safely return read-only full source content from the indexed snapshot."""
+    repo = db.get(Repository, repository_id)
+    if repo is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Repository '{repository_id}' not found.",
+        )
+
+    try:
+        normalized_path, language, content, size_bytes, line_count = (
+            read_repository_source_file(
+                snapshots_dir=settings.snapshots_dir,
+                repository_id=repository_id,
+                relative_path=path,
+                max_file_size_bytes=settings.max_source_file_size_bytes,
+            )
+        )
+    except PermissionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(exc),
+        ) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(exc),
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from exc
+
+    return RepositoryFileContentResponse(
+        repository_id=repo.id,
+        file_path=normalized_path,
+        language=language,
+        content=content,
+        size_bytes=size_bytes,
+        line_count=line_count,
+    )
+
+
 @router.delete("/{repository_id}", response_model=DeleteRepositoryResponse)
 def delete_repository(
     repository_id: str,
     db: Session = Depends(get_db),
+    settings: BackendSettings = Depends(get_settings),
     pipeline: RAGPipeline = Depends(get_rag_pipeline),
 ) -> DeleteRepositoryResponse:
     """Delete a repository from MySQL and Qdrant, reporting partial failures safely."""
@@ -286,7 +345,10 @@ def delete_repository(
         )
 
     mysql_ok, qdrant_ok, warning = delete_repository_with_cleanup(
-        db, repository=repo, pipeline=pipeline
+        db,
+        repository=repo,
+        pipeline=pipeline,
+        snapshots_dir=settings.snapshots_dir,
     )
     return DeleteRepositoryResponse(
         repository_id=repository_id,

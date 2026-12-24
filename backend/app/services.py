@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
+import shutil
+import stat
 import uuid
 from collections.abc import Callable
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from sqlalchemy import func, select
@@ -21,8 +24,9 @@ from backend.app.models import (
     Repository,
     utcnow,
 )
-from rag_engine.generation import RAGPipeline
+from rag_engine.generation import RAGPipeline, is_sensitive_file_path
 from rag_engine.ingestion import RepositoryIngestionError
+from rag_engine.parsers import detect_language
 from rag_engine.retrieval import VectorStoreError
 
 logger = logging.getLogger(__name__)
@@ -87,6 +91,84 @@ def find_repository_by_source(
     return db.execute(stmt).scalar_one_or_none()
 
 
+def _remove_readonly(func: Callable[..., Any], path: str, exc: BaseException) -> None:
+    if isinstance(exc, PermissionError):
+        os.chmod(path, stat.S_IWRITE)
+        func(path)
+    else:
+        raise exc
+
+
+def _safe_rmtree(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(path, onexc=_remove_readonly)
+
+
+def read_repository_source_file(
+    *,
+    snapshots_dir: Path,
+    repository_id: str,
+    relative_path: str,
+    max_file_size_bytes: int,
+) -> tuple[str, str, str, int, int]:
+    """Safely read a single indexed source file from the repository snapshot.
+
+    Returns ``(normalized_path, language, content, size_bytes, line_count)``.
+    Raises ``PermissionError`` for traversal/symlink/sensitive violations,
+    ``FileNotFoundError`` when snapshot or file is absent, and ``ValueError``
+    for binary or oversized files.
+    """
+    if not relative_path or "\x00" in relative_path:
+        raise PermissionError("Invalid file path.")
+
+    normalized = relative_path.replace("\\", "/").strip()
+    if (
+        normalized.startswith("/")
+        or re.match(r"^[A-Za-z]:", normalized)
+        or ".." in PurePosixPath(normalized).parts
+    ):
+        raise PermissionError("Path traversal is not permitted.")
+
+    if is_sensitive_file_path(normalized):
+        raise PermissionError("Access to sensitive files is denied.")
+
+    snapshot_root = (snapshots_dir / repository_id).resolve()
+    if not snapshot_root.exists() or not snapshot_root.is_dir():
+        raise FileNotFoundError(
+            "Full source snapshot is not available for this repository."
+        )
+
+    candidate = snapshot_root.joinpath(*PurePosixPath(normalized).parts)
+    if candidate.is_symlink():
+        raise PermissionError("Access to symbolic links is denied.")
+
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(snapshot_root):
+        raise PermissionError("Resolved file path escapes repository root.")
+
+    if not resolved.exists() or not resolved.is_file():
+        raise FileNotFoundError(f"File '{normalized}' was not found in snapshot.")
+
+    size_bytes = resolved.stat().st_size
+    if size_bytes > max_file_size_bytes:
+        raise ValueError(
+            f"File exceeds the maximum readable size limit ({max_file_size_bytes} bytes)."
+        )
+
+    raw_bytes = resolved.read_bytes()
+    if b"\x00" in raw_bytes:
+        raise ValueError("Binary files cannot be displayed as source code.")
+
+    try:
+        content = raw_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    except UnicodeDecodeError as exc:
+        raise ValueError("File is not valid UTF-8 text.") from exc
+
+    language = detect_language(normalized)
+    line_count = len(content.splitlines()) if content else 0
+    return normalized, language, content, size_bytes, line_count
+
+
 def run_indexing_job(
     *,
     session_factory: sessionmaker[Session],
@@ -96,6 +178,7 @@ def run_indexing_job(
     source_type: str,
     source: str,
     cleanup_path: Path | None = None,
+    snapshots_dir: Path | None = None,
 ) -> None:
     """Execute repository ingestion + indexing outside the async request loop.
 
@@ -103,6 +186,7 @@ def run_indexing_job(
     across threads. Always removes temporary upload files when finished.
     """
     db = session_factory()
+    snapshot_dest: Path | None = None
     try:
         repo = db.get(Repository, repository_id)
         job = db.get(IndexingJob, job_id)
@@ -116,10 +200,21 @@ def run_indexing_job(
         job.error_message = None
         db.commit()
 
+        if snapshots_dir is not None:
+            snapshots_dir.mkdir(parents=True, exist_ok=True)
+            snapshot_dest = snapshots_dir / repository_id
+            _safe_rmtree(snapshot_dest)
+
         if source_type == "github":
-            loaded = pipeline.repository_loader.load_from_github(repo_url=source)
+            loaded = pipeline.repository_loader.load_from_github(
+                repo_url=source,
+                destination_dir=snapshot_dest,
+            )
         elif source_type == "zip":
-            loaded = pipeline.repository_loader.load_from_zip(zip_path=source)
+            loaded = pipeline.repository_loader.load_from_zip(
+                zip_path=source,
+                destination_dir=snapshot_dest,
+            )
         else:
             raise ValueError(f"Unsupported source_type: {source_type}")
 
@@ -195,8 +290,9 @@ def delete_repository_with_cleanup(
     *,
     repository: Repository,
     pipeline: RAGPipeline,
+    snapshots_dir: Path | None = None,
 ) -> tuple[bool, bool, str | None]:
-    """Delete repository vectors from Qdrant and metadata from MySQL.
+    """Delete repository vectors from Qdrant, local snapshot, and metadata from MySQL.
 
     Reports partial failure safely if Qdrant cleanup fails.
     """
@@ -213,6 +309,12 @@ def delete_repository_with_cleanup(
             "in Qdrant failed."
         )
         logger.warning("Failed to delete Qdrant vectors for repo %s", repo_id)
+
+    if snapshots_dir is not None:
+        try:
+            _safe_rmtree(snapshots_dir / repo_id)
+        except Exception:
+            logger.warning("Failed to delete snapshot directory for repo %s", repo_id)
 
     db.delete(repository)
     db.commit()
