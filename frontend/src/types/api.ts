@@ -132,6 +132,83 @@ export interface RetrievalMetadataResponse {
   retrieval_latency_ms: number;
   reranking_latency_ms: number;
   generation_latency_ms: number;
+  graph_expansion_used?: boolean;
+  graph_nodes_explored?: number;
+  graph_related_symbols?: string[] | null;
+  graph_extra_chunks?: number;
+  graph_latency_ms?: number;
+}
+
+export interface GraphNode {
+  id: string;
+  name: string;
+  qualified_name: string;
+  symbol_type: string;
+  file_path: string;
+  language: string;
+  start_line: number;
+  end_line: number;
+  signature: string | null;
+  is_external: boolean;
+}
+
+export interface GraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  relationship_type: string;
+  resolution_status: string;
+  source_file: string;
+  source_line: number;
+  is_external: boolean;
+}
+
+export interface RepositoryGraphResponse {
+  repository_id: string;
+  status: string;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  total_graph_nodes: number;
+  total_graph_edges: number;
+  truncated: boolean;
+}
+
+export interface GraphStatusResponse {
+  repository_id: string;
+  status: string;
+  symbols_count: number;
+  relationships_count: number;
+  files_analyzed: number;
+  external_deps_count: number;
+  circular_deps_count: number;
+  supported_languages: Record<string, number>;
+  error_message: string | null;
+  indexed_at: string | null;
+}
+
+export interface SymbolItem {
+  id: string;
+  repository_id: string;
+  file_path: string;
+  symbol_name: string;
+  qualified_name: string;
+  symbol_type: string;
+  language: string;
+  start_line: number;
+  end_line: number;
+  parent_symbol: string | null;
+  signature: string | null;
+  decorators: string[];
+  bases: string[];
+  is_exported: boolean;
+}
+
+export interface SymbolListResponse {
+  repository_id: string;
+  total: number;
+  limit: number;
+  offset: number;
+  items: SymbolItem[];
 }
 
 export interface ChatRequest {
@@ -143,6 +220,7 @@ export interface ChatRequest {
   language?: string | null;
   file_path?: string | null;
   retrieval_mode?: RetrievalMode;
+  use_graph_expansion?: boolean;
 }
 
 export interface ChatResponse {

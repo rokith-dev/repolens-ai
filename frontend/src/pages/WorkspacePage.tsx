@@ -5,6 +5,7 @@ import {
   Code2,
   FolderTree,
   MessageSquare,
+  Network,
   PanelLeft,
   PanelRight,
   Plus,
@@ -12,6 +13,7 @@ import {
 import { AssistantPanel } from "../components/AssistantPanel";
 import { CodeViewer } from "../components/CodeViewer";
 import { FileTree } from "../components/FileTree";
+import { RepositoryGraph } from "../components/RepositoryGraph";
 import { StatusBadge } from "../components/StatusBadge";
 import {
   useRepositories,
@@ -41,6 +43,7 @@ export function WorkspacePage({ onOpenImport }: WorkspacePageProps) {
 
   const [showExplorer, setShowExplorer] = useState(preferences.showExplorerByDefault);
   const [showAssistant, setShowAssistant] = useState(preferences.showAssistantByDefault);
+  const [centerMode, setCenterMode] = useState<"code" | "graph">("code");
   const [mobileTab, setMobileTab] = useState<"files" | "code" | "assistant">("code");
 
   const [openTabs, setOpenTabs] = useState<string[]>([]);
@@ -59,6 +62,7 @@ export function WorkspacePage({ onOpenImport }: WorkspacePageProps) {
   const handleOpenFile = (filePath: string) => {
     setOpenTabs((prev) => (prev.includes(filePath) ? prev : [...prev, filePath]));
     setActiveFile(filePath);
+    setCenterMode("code");
     setMobileTab("code");
   };
 
@@ -137,6 +141,36 @@ export function WorkspacePage({ onOpenImport }: WorkspacePageProps) {
         </div>
 
         <div className="flex items-center gap-1">
+          {/* Code / Graph toggle */}
+          <div className="mr-1 hidden items-center gap-0.5 rounded-sm border border-border bg-surface p-0.5 lg:flex">
+            <button
+              type="button"
+              onClick={() => setCenterMode("code")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px]",
+                centerMode === "code"
+                  ? "bg-accent-muted font-medium text-accent"
+                  : "text-text-secondary hover:text-text"
+              )}
+            >
+              <Code2 className="h-3 w-3" />
+              Code
+            </button>
+            <button
+              type="button"
+              onClick={() => setCenterMode("graph")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px]",
+                centerMode === "graph"
+                  ? "bg-accent-muted font-medium text-accent"
+                  : "text-text-secondary hover:text-text"
+              )}
+            >
+              <Network className="h-3 w-3" />
+              Graph
+            </button>
+          </div>
+
           {/* Desktop panel toggles */}
           <button
             type="button"
@@ -224,14 +258,35 @@ export function WorkspacePage({ onOpenImport }: WorkspacePageProps) {
 
           <Panel defaultSize={50} minSize={30}>
             {activeRepoId ? (
-              <CodeViewer
-                repositoryId={activeRepoId}
-                openTabs={openTabs}
-                activeFile={activeFile}
-                activeCitation={activeCitation}
-                onSelectTab={setActiveFile}
-                onCloseTab={handleCloseTab}
-              />
+              centerMode === "graph" ? (
+                <RepositoryGraph
+                  repositoryId={activeRepoId}
+                  onOpenSource={(filePath, line) => {
+                    if (line) {
+                      setActiveCitation({
+                        citation_id: "SYM",
+                        file_path: filePath,
+                        start_line: line,
+                        end_line: line,
+                        symbol_name: null,
+                        language: "",
+                        score: 1,
+                        snippet: "",
+                      });
+                    }
+                    handleOpenFile(filePath);
+                  }}
+                />
+              ) : (
+                <CodeViewer
+                  repositoryId={activeRepoId}
+                  openTabs={openTabs}
+                  activeFile={activeFile}
+                  activeCitation={activeCitation}
+                  onSelectTab={setActiveFile}
+                  onCloseTab={handleCloseTab}
+                />
+              )
             ) : null}
           </Panel>
 

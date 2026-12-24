@@ -3,13 +3,17 @@ import {
   deleteRepository,
   fetchActivityJobs,
   fetchChatHistory,
+  fetchGraphStatus,
   fetchHealth,
   fetchRepositories,
   fetchRepository,
   fetchRepositoryFileContent,
   fetchRepositoryFiles,
+  fetchRepositoryGraph,
   fetchRepositoryStatus,
+  fetchRepositorySymbols,
   importGitHubRepository,
+  rebuildRepositoryGraph,
   sendChatQuestion,
   uploadZipRepository,
 } from "../lib/api";
@@ -25,6 +29,11 @@ export const queryKeys = {
   jobs: (status?: string) => ["jobs", status ?? "all"] as const,
   chatHistory: (repoId?: string, sessionId?: string) =>
     ["chat-history", repoId ?? "all", sessionId ?? "all"] as const,
+  graphStatus: (repoId: string) => ["graph-status", repoId] as const,
+  graph: (repoId: string, params: Record<string, unknown>) =>
+    ["graph", repoId, params] as const,
+  symbols: (repoId: string, filePath?: string) =>
+    ["symbols", repoId, filePath ?? "all"] as const,
 };
 
 export function useHealth() {
@@ -188,5 +197,60 @@ export function useSendChat() {
         queryKey: queryKeys.chatHistory(variables.payload.repository_id),
       });
     },
+  });
+}
+
+export function useGraphStatus(repositoryId: string | undefined) {
+  return useQuery({
+    queryKey: queryKeys.graphStatus(repositoryId ?? ""),
+    queryFn: ({ signal }) => fetchGraphStatus(repositoryId!, signal),
+    enabled: Boolean(repositoryId),
+    refetchInterval: (query) => {
+      const st = query.state.data?.status;
+      return st === "pending" || st === "processing" ? 2000 : false;
+    },
+  });
+}
+
+export function useRebuildGraph() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (repositoryId: string) => rebuildRepositoryGraph(repositoryId),
+    onSuccess: (_data, repositoryId) => {
+      qc.invalidateQueries({ queryKey: queryKeys.graphStatus(repositoryId) });
+      qc.invalidateQueries({ queryKey: ["graph", repositoryId] });
+      qc.invalidateQueries({ queryKey: ["symbols", repositoryId] });
+    },
+  });
+}
+
+export function useRepositoryGraph(
+  repositoryId: string | undefined,
+  params: {
+    relationship_type?: string;
+    include_external?: boolean;
+    depth?: number;
+    max_nodes?: number;
+    focus_symbol_id?: string;
+  },
+  enabled = true
+) {
+  return useQuery({
+    queryKey: queryKeys.graph(repositoryId ?? "", params),
+    queryFn: ({ signal }) => fetchRepositoryGraph(repositoryId!, params, signal),
+    enabled: Boolean(repositoryId) && enabled,
+  });
+}
+
+export function useFileSymbols(
+  repositoryId: string | undefined,
+  filePath: string | null
+) {
+  return useQuery({
+    queryKey: queryKeys.symbols(repositoryId ?? "", filePath ?? undefined),
+    queryFn: ({ signal }) =>
+      fetchRepositorySymbols(repositoryId!, { file_path: filePath!, limit: 100 }, signal),
+    enabled: Boolean(repositoryId) && Boolean(filePath),
+    staleTime: 60_000,
   });
 }

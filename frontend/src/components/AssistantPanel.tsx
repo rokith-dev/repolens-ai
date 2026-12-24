@@ -126,6 +126,7 @@ export function AssistantPanel({
   const [showSessions, setShowSessions] = useState(false);
   const [question, setQuestion] = useState("");
   const [scopeToFile, setScopeToFile] = useState(false);
+  const [useGraphExpansion, setUseGraphExpansion] = useState(true);
   const [retrievalMode, setRetrievalMode] = useState<RetrievalMode>(
     preferences.retrievalMode
   );
@@ -198,6 +199,7 @@ export function AssistantPanel({
           similarity_threshold: preferences.similarityThreshold,
           file_path: scopeToFile && selectedFile ? selectedFile : undefined,
           retrieval_mode: retrievalMode,
+          use_graph_expansion: useGraphExpansion,
         },
       });
       if (response.retrieval) {
@@ -467,6 +469,12 @@ export function AssistantPanel({
                             <span>Retr: {meta.retrieval_latency_ms.toFixed(0)}ms</span>
                             <span>Rerank: {meta.reranking_latency_ms.toFixed(0)}ms</span>
                             <span>Gen: {meta.generation_latency_ms.toFixed(0)}ms</span>
+                            {meta.graph_expansion_used && (
+                              <>
+                                <span>Graph nodes: {meta.graph_nodes_explored ?? 0}</span>
+                                <span>Graph chunks: +{meta.graph_extra_chunks ?? 0}</span>
+                              </>
+                            )}
                           </div>
                         )}
                       </div>
@@ -529,6 +537,15 @@ export function AssistantPanel({
               </button>
             ))}
           </div>
+          <label className="flex cursor-pointer items-center gap-1 text-[10.5px] text-text-muted">
+            <input
+              type="checkbox"
+              checked={useGraphExpansion}
+              onChange={(e) => setUseGraphExpansion(e.target.checked)}
+              className="accent-emerald-400"
+            />
+            Graph
+          </label>
           {selectedFile && (
             <label className="flex min-w-0 cursor-pointer items-center gap-1 text-[10.5px] text-text-muted">
               <input

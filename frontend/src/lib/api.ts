@@ -6,12 +6,15 @@ import type {
   ChatResponse,
   DeleteRepositoryResponse,
   GitHubRepositoryRequest,
+  GraphStatusResponse,
   HealthResponse,
   RepositoryFileContentResponse,
   RepositoryFilesResponse,
+  RepositoryGraphResponse,
   RepositoryListResponse,
   RepositoryResponse,
   RepositoryStatusResponse,
+  SymbolListResponse,
 } from "../types/api";
 
 export const API_BASE_URL =
@@ -192,5 +195,56 @@ export async function fetchChatHistory(
     params,
     signal,
   });
+  return data;
+}
+
+export async function fetchGraphStatus(
+  repositoryId: string,
+  signal?: AbortSignal
+): Promise<GraphStatusResponse> {
+  const { data } = await apiClient.get<GraphStatusResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/graph/status`,
+    { signal }
+  );
+  return data;
+}
+
+export async function rebuildRepositoryGraph(
+  repositoryId: string
+): Promise<GraphStatusResponse> {
+  const { data } = await apiClient.post<GraphStatusResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/graph/rebuild`
+  );
+  return data;
+}
+
+export async function fetchRepositoryGraph(
+  repositoryId: string,
+  params?: {
+    focus_symbol_id?: string;
+    relationship_type?: string;
+    language?: string;
+    include_external?: boolean;
+    depth?: number;
+    max_nodes?: number;
+  },
+  signal?: AbortSignal
+): Promise<RepositoryGraphResponse> {
+  const { data } = await apiClient.get<RepositoryGraphResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/graph`,
+    { params, signal }
+  );
+  return data;
+}
+
+export async function fetchRepositorySymbols(
+  repositoryId: string,
+  params?: { q?: string; file_path?: string; symbol_type?: string; limit?: number },
+  signal?: AbortSignal
+): Promise<SymbolListResponse> {
+  const { data } = await apiClient.get<SymbolListResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/symbols`,
+    { params, signal }
+  );
   return data;
 }
