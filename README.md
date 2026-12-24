@@ -4,7 +4,7 @@
 
 RepoLens AI is an AI-powered platform designed to ingest, parse, index, and answer deep technical questions about software repositories using an Advanced Retrieval-Augmented Generation (RAG) pipeline. It focuses on code-aware chunking, hybrid retrieval, grounded citations, and systematic evaluation—engineered to run smoothly on Windows with Python 3.12 and a 16 GB RAM laptop.
 
-> **Project Status:** Phase 1 — Project Foundation complete. Application features, backend APIs, RAG modules, and frontend UI are planned for subsequent phases.
+> **Project Status:** Phase 4 — Embedding Generation complete (`ingestion`, `parsers`, `chunking`, and `embeddings` implemented). Vector database, LLM generation, backend API, and frontend UI are planned for subsequent phases.
 
 ---
 
@@ -114,20 +114,53 @@ Copy-Item .env.example .env
 
 > **Security Note:** Never commit `.env` or any real API keys. The `.gitignore` file excludes `.env`, virtual environments, uploaded repositories, and generated data by default.
 
-### 4. Next Steps
+### 4. Install Dependencies
 
-Application dependencies (`requirements.txt` / `pyproject.toml`) and feature code will be added in upcoming phases.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 5. Run Tests
+
+Unit tests (mocked model inference, fast):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -m "not smoke" -v
+```
+
+Real-model smoke test (downloads and runs `all-MiniLM-L6-v2` on CPU, ~90 MB):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_embedding_smoke.py -m smoke -v
+```
+
+### Embedding Generation Usage (Phase 4)
+
+```python
+from rag_engine.chunking import CodeChunker
+from rag_engine.embeddings import EmbeddingConfig, EmbeddingService, cosine_similarity
+
+chunker = CodeChunker()
+chunks = chunker.chunk_source("def add(a, b):\n    return a + b\n", file_path="math_utils.py")
+
+service = EmbeddingService(
+    EmbeddingConfig(model_name="all-MiniLM-L6-v2", batch_size=32, device="cpu")
+)
+embedded_chunks = service.embed_chunks(chunks)  # lazy-loads model on CPU
+query_vec = service.embed_text("function that adds two numbers")
+score = cosine_similarity(query_vec, embedded_chunks[0].embedding)
+```
 
 ---
 
 ## Roadmap
 
 - [x] **Phase 1:** Project Foundation (`.gitignore`, `.env.example`, `README.md`, directory placeholders)
-- [ ] **Phase 2:** Repository Ingestion & Code Parsing
-- [ ] **Phase 3:** Code-Aware Chunking, Embeddings & Vector Indexing
-- [ ] **Phase 4:** Hybrid Retrieval & Grounded Generation
-- [ ] **Phase 5:** Backend API & Evaluation Suite
-- [ ] **Phase 6:** Frontend UI & End-to-End Integration
+- [x] **Phase 2:** Repository Ingestion (`rag_engine/ingestion/`)
+- [x] **Phase 3:** Code Parsing & Code-Aware Chunking (`rag_engine/parsers/`, `rag_engine/chunking/`)
+- [x] **Phase 4:** Embedding Generation (`rag_engine/embeddings/`, `all-MiniLM-L6-v2`, 384-dim, CPU lazy loading)
+- [ ] **Phase 5:** Vector Database & Hybrid Retrieval
+- [ ] **Phase 6:** Grounded LLM Generation, Backend API & Frontend UI
 
 ---
 
